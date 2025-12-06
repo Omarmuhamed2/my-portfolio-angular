@@ -1,0 +1,31 @@
+<section id="projects" class="projects-section reveal">
+  <h2 class="section-title">Projects</h2>
+
+  <div class="projects-grid">
+    <div class="project-card" *ngFor="let p of projects">
+
+      <div class="project-header">
+        <div>
+          <span class="project-type" [ngClass]="p.type === 'Client Project' ? 'client' : 'personal'">
+            {{ p.type }}
+          </span>
+          <h3 class="project-title">{{ p.title }}</h3>
+        </div>
+        <span class="project-year">{{ p.year }}</span>
+      </div>
+
+      <p class="project-role">{{ p.role }}</p>
+      <p class="project-desc">{{ p.description }}</p>
+
+      <div class="project-tech">
+        <span *ngFor="let t of p.tech">{{ t }}</span>
+      </div>
+
+      <div class="project-links">
+        <a *ngIf="p.github" [href]="p.github" target="_blank">Code</a>
+        <a *ngIf="p.link" [href]="p.link" target="_blank">Live</a>
+      </div>
+
+    </div>
+  </div>
+</section>

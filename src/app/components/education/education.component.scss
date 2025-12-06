@@ -1,0 +1,41 @@
+.edu-section {
+  padding: 90px 8%;
+  max-width: 800px;
+  margin: auto;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.edu-card {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(51, 65, 85, 0.9);
+  padding: 22px 24px;
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+}
+
+.edu-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+}
+
+.edu-uni {
+  margin: 0;
+  color: #d1d5db;
+}
+
+.edu-sub {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+.edu-honor {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  color: #a5b4fc;
+}

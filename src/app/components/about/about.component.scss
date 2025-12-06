@@ -1,0 +1,101 @@
+.about-section {
+  padding: 100px 8%;
+  max-width: 900px;
+  margin: auto;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+.about-card {
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  padding: 28px 30px;
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+}
+
+.about-text {
+  color: #d1d5db;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+/* Badges */
+.about-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 30px;
+}
+
+.about-badges span {
+  padding: 6px 12px;
+  background: rgba(148, 163, 184, 0.15);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: #e2e8f0;
+}
+
+/* Timeline */
+/* Timeline */
+.about-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.timeline-item .dot {
+  width: 10px;
+  height: 10px;
+  background: #38bdf8;
+  border-radius: 999px;
+  margin-top: 6px;
+}
+
+.timeline-item h4 {
+  color: #e2e8f0;
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.timeline-item p {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* لما السكشن نفسه يبقى visible – فعل الأنيميشن */
+.about-section.reveal.visible .timeline-item {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* stagger بسيط بين العناصر */
+.about-section.reveal.visible .timeline-item:nth-child(1) {
+  transition-delay: 0.05s;
+}
+
+.about-section.reveal.visible .timeline-item:nth-child(2) {
+  transition-delay: 0.12s;
+}
+
+.about-section.reveal.visible .timeline-item:nth-child(3) {
+  transition-delay: 0.2s;
+}

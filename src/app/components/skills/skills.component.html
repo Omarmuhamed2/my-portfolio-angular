@@ -1,0 +1,55 @@
+<section id="skills" class="skills-section reveal">
+  <h2 class="section-title">Skills</h2>
+
+  <div class="skills-grid">
+
+    <!-- Frontend -->
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon">FE</div>
+        <div>
+          <h3>Frontend</h3>
+          <p>Modern, responsive, SPA interfaces</p>
+        </div>
+      </div>
+      <ul class="skill-list">
+        <li *ngFor="let skill of frontendSkills" class="skill-pill">
+          {{ skill }}
+        </li>
+      </ul>
+    </div>
+
+    <!-- Backend -->
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon">BE</div>
+        <div>
+          <h3>Backend</h3>
+          <p>APIs, auth, and business logic</p>
+        </div>
+      </div>
+      <ul class="skill-list">
+        <li *ngFor="let skill of backendSkills" class="skill-pill">
+          {{ skill }}
+        </li>
+      </ul>
+    </div>
+
+    <!-- Tools -->
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon">Tools</div>
+        <div>
+          <h3>Tools</h3>
+          <p>Workflow, debugging, and collaboration</p>
+        </div>
+      </div>
+      <ul class="skill-list">
+        <li *ngFor="let tool of tools" class="skill-pill">
+          {{ tool }}
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</section>

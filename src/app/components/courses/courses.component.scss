@@ -1,0 +1,44 @@
+.courses-section {
+  padding: 100px 8%;
+  max-width: 900px;
+  margin: auto;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.course-card {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(51, 65, 85, 0.9);
+  padding: 22px 22px 20px;
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  margin-bottom: 22px;
+}
+
+.course-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.3rem;
+}
+
+.course-org {
+  margin: 0;
+  color: #94a3b8;
+}
+
+.course-date {
+  display: block;
+  margin: 6px 0 10px;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+.course-desc {
+  margin: 0;
+  color: #e5e7eb;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
