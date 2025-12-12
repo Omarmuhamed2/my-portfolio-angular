@@ -32,6 +32,17 @@ export class ProjectsComponent {
     link: 'https://whitelightstore.com/'
   },
   {
+  title: 'Abdullah AS Real Estate (Client Website)',
+  description:
+    'Client real estate website for listings in Istanbul, Turkey. Built with Angular and Firebase (Firestore/Auth/Storage) with responsive UI and clean, fast navigation.',
+  tech: ['Angular', 'Firebase', 'Firestore', 'Firebase Auth', 'Firebase Storage'],
+  type: 'Client Project',
+  role: 'Frontend Developer',
+  year: '2025',
+  link: 'https://abdullahasrealstate.netlify.app/'
+},
+
+  {
     title: 'Camera-based Attendance System',
     description:
       'Graduation project: web-based attendance system using a camera to capture presence every 15 minutes and log attendance automatically on a local network.',
