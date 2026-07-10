@@ -1,87 +1,128 @@
-<header class="navbar">
-  <div class="navbar__inner">
-    <!-- Logo -->
-    <div class="navbar__logo">
-      <div class="logo-icon">&lt;/&gt;</div>
-      <div class="logo-text">
-        <span class="logo-name">OmarMuhamed </span>
-        <span class="logo-role">Angular & .NET Developer</span>
-      </div>
-    </div>
-
-    <!-- Desktop Links -->
-    <nav class="navbar__links">
-      <a
-        href="#hero"
-        [class.active]="activeSection === 'hero'"
-        (click)="setActive('hero')"
-        >Home</a
-      >
-      <a
-        href="#about"
-        [class.active]="activeSection === 'about'"
-        (click)="setActive('about')"
-        >About</a
-      >
-      <a
-        href="#skills"
-        [class.active]="activeSection === 'skills'"
-        (click)="setActive('skills')"
-        >Skills</a
-      >
-      <a
-        href="#projects"
-        [class.active]="activeSection === 'projects'"
-        (click)="setActive('projects')"
-        >Projects</a
-      >
-      <a
-        href="#contact"
-        [class.active]="activeSection === 'contact'"
-        (click)="setActive('contact')"
-        >Contact</a
-      >
-    </nav>
-
-    <!-- Mobile Toggle -->
-    <button class="navbar__toggle" (click)="toggleMenu()">
-      <span [class.open]="isMenuOpen"></span>
-      <span [class.open]="isMenuOpen"></span>
-      <span [class.open]="isMenuOpen"></span>
-    </button>
-  </div>
-
-  <!-- Mobile Menu -->
-  <nav class="navbar__mobile" [class.open]="isMenuOpen">
+<header
+  class="navbar"
+  [class.navbar--scrolled]="isScrolled"
+>
+  <div class="navbar__container">
+    <!-- Brand -->
     <a
       href="#hero"
-      [class.active]="activeSection === 'hero'"
-      (click)="setActive('hero')"
-      >Home</a
+      class="navbar__brand"
+      aria-label="Omar Mohamed portfolio home"
+      (click)="navigateTo('hero', $event)"
     >
-    <a
-      href="#about"
-      [class.active]="activeSection === 'about'"
-      (click)="setActive('about')"
-      >About</a
+      <span class="brand-icon" aria-hidden="true">
+        &lt;/&gt;
+      </span>
+
+      <span class="brand-content">
+        <strong>Omar Mohamed</strong>
+        <small>Angular & ASP.NET Core Developer</small>
+      </span>
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav
+      class="navbar__links"
+      aria-label="Main navigation"
     >
-    <a
-      href="#skills"
-      [class.active]="activeSection === 'skills'"
-      (click)="setActive('skills')"
-      >Skills</a
-    >
-    <a
-      href="#projects"
-      [class.active]="activeSection === 'projects'"
-      (click)="setActive('projects')"
-      >Projects</a
-    >
-    <a
-      href="#contact"
-      [class.active]="activeSection === 'contact'"
-      (click)="setActive('contact')"
-      >Contact</a
-    >
+      <a
+        *ngFor="let item of navItems"
+        [href]="'#' + item.id"
+        class="nav-link"
+        [class.active]="activeSection === item.id"
+        [attr.aria-current]="
+          activeSection === item.id ? 'page' : null
+        "
+        (click)="navigateTo(item.id, $event)"
+      >
+        {{ item.label }}
+      </a>
+    </nav>
+
+    <!-- Actions -->
+    <div class="navbar__actions">
+
+
+      <!-- Mobile toggle -->
+      <button
+        type="button"
+        class="navbar__toggle"
+        [class.open]="isMenuOpen"
+        [attr.aria-expanded]="isMenuOpen"
+        aria-controls="mobile-navigation"
+        aria-label="Toggle navigation menu"
+        (click)="toggleMenu()"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile navigation -->
+  <nav
+    id="mobile-navigation"
+    class="navbar__mobile"
+    [class.open]="isMenuOpen"
+    [attr.aria-hidden]="!isMenuOpen"
+    aria-label="Mobile navigation"
+  >
+    <div class="mobile-navigation__content">
+      <a
+        *ngFor="let item of navItems; let i = index"
+        [href]="'#' + item.id"
+        class="mobile-nav-link"
+        [class.active]="activeSection === item.id"
+        [style.--link-index]="i"
+        [attr.tabindex]="isMenuOpen ? 0 : -1"
+        (click)="navigateTo(item.id, $event)"
+      >
+        <span class="mobile-link-number">
+          {{ (i + 1).toString().padStart(2, '0') }}
+        </span>
+
+        <span>{{ item.label }}</span>
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d="M5 12h14M13 6l6 6-6 6"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+
+      <a
+        href="https://wa.me/201010105272?text=Hi%20Omar%2C%20I%20would%20like%20to%20discuss%20a%20web%20development%20project."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mobile-project-button"
+        [attr.tabindex]="isMenuOpen ? 0 : -1"
+        (click)="closeMenu()"
+      >
+        <span>Discuss Your Project</span>
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d="M5 12h14M13 6l6 6-6 6"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+    </div>
   </nav>
 </header>

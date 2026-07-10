@@ -1,55 +1,113 @@
 <section id="skills" class="skills-section reveal">
-  <h2 class="section-title">Skills</h2>
+  <div class="section-heading">
+    <span class="section-kicker">Technical Expertise</span>
+
+    <h2 class="section-title">
+      Technologies I use to build
+      <span>complete web solutions.</span>
+    </h2>
+
+    <p class="section-description">
+      My core stack covers frontend development, backend engineering,
+      databases, API integration, and the tools required to take an application
+      from planning to deployment.
+    </p>
+  </div>
 
   <div class="skills-grid">
-
-    <!-- Frontend -->
-    <div class="skill-card">
+    <article
+      class="skill-card"
+      *ngFor="let category of skillCategories; let i = index"
+    >
       <div class="skill-card-header">
-        <div class="skill-icon">FE</div>
-        <div>
-          <h3>Frontend</h3>
-          <p>Modern, responsive, SPA interfaces</p>
+        <div class="skill-icon" aria-hidden="true">
+          <span>{{ category.shortName }}</span>
+        </div>
+
+        <div class="skill-heading">
+          <span class="skill-number">
+            {{ (i + 1).toString().padStart(2, '0') }}
+          </span>
+
+          <h3>{{ category.title }}</h3>
+
+          <p>{{ category.description }}</p>
         </div>
       </div>
+
+      <div class="skill-divider"></div>
+
       <ul class="skill-list">
-        <li *ngFor="let skill of frontendSkills" class="skill-pill">
-          {{ skill }}
+        <li
+          *ngFor="let skill of category.skills"
+          class="skill-pill"
+          [class.core-skill]="skill.core"
+        >
+          <span
+            *ngIf="skill.core"
+            class="core-dot"
+            aria-hidden="true"
+          ></span>
+
+          {{ skill.name }}
         </li>
       </ul>
-    </div>
 
-    <!-- Backend -->
-    <div class="skill-card">
-      <div class="skill-card-header">
-        <div class="skill-icon">BE</div>
-        <div>
-          <h3>Backend</h3>
-          <p>APIs, auth, and business logic</p>
-        </div>
+      <div class="skill-usage">
+        <span class="usage-label">Used for</span>
+
+        <p>{{ category.usage }}</p>
       </div>
-      <ul class="skill-list">
-        <li *ngFor="let skill of backendSkills" class="skill-pill">
-          {{ skill }}
-        </li>
-      </ul>
+
+      <span class="card-decoration" aria-hidden="true">
+        {{ category.shortName }}
+      </span>
+    </article>
+  </div>
+
+  <div class="skills-note">
+    <div class="skills-note-icon" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+      >
+        <path
+          d="M12 3a9 9 0 1 0 9 9"
+          stroke-width="1.7"
+          stroke-linecap="round"
+        />
+
+        <path
+          d="M12 7v5l3 2"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="M17 3h4v4"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="m21 3-5 5"
+          stroke-width="1.7"
+          stroke-linecap="round"
+        />
+      </svg>
     </div>
 
-    <!-- Tools -->
-    <div class="skill-card">
-      <div class="skill-card-header">
-        <div class="skill-icon">Tools</div>
-        <div>
-          <h3>Tools</h3>
-          <p>Workflow, debugging, and collaboration</p>
-        </div>
-      </div>
-      <ul class="skill-list">
-        <li *ngFor="let tool of tools" class="skill-pill">
-          {{ tool }}
-        </li>
-      </ul>
-    </div>
+    <div>
+      <strong>Continuous improvement</strong>
 
+      <p>
+        I continue improving my Angular and ASP.NET Core skills through
+        production work, client projects, and practical application development.
+      </p>
+    </div>
   </div>
 </section>
+

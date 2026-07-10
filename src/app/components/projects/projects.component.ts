@@ -1,13 +1,27 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+type ProjectType =
+  | 'Client Project'
+  | 'Personal Project'
+  | 'Professional Experience';
+
+type ProjectStatus =
+  | 'Live'
+  | 'Production'
+  | 'Academic'
+  | 'Confidential';
+
 interface Project {
   title: string;
   description: string;
   tech: string[];
-  type: 'Client Project' | 'Personal Project' | 'Experience';
+  type: ProjectType;
   role: string;
   year: string;
+  status: ProjectStatus;
+  featured: boolean;
+  image?: string;
   link?: string;
   github?: string;
 }
@@ -20,55 +34,88 @@ interface Project {
   styleUrls: ['./projects.component.scss']
 })
 export class ProjectsComponent {
- projects: Project[] = [
-  {
-    title: 'WhiteLight Store (Production)',
-    description:
-      'Real-world e-commerce store with product catalog, cart, checkout flow and responsive UI. Built and deployed for a live client.',
-    tech: ['Angular', '.NET Core', 'SQL Server'],
-    type: 'Client Project',
-    role: 'Full-Stack Developer',
-    year: '2025',
-    link: 'https://whitelightstore.com/'
-  },
-  {
-  title: 'Abdullah AS Real Estate (Client Website)',
-  description:
-    'Client real estate website for listings in Istanbul, Turkey. Built with Angular and Firebase (Firestore/Auth/Storage) with responsive UI and clean, fast navigation.',
-  tech: ['Angular', 'Firebase', 'Firestore', 'Firebase Auth', 'Firebase Storage'],
-  type: 'Client Project',
-  role: 'Frontend Developer',
-  year: '2025',
-  link: 'https://abdullahasrealstate.netlify.app/'
-},
+  readonly projects: Project[] = [
+    {
+      title: 'WhiteLight E-commerce Store',
+      description:
+        'A production e-commerce platform developed for a real client, featuring a responsive product catalog, shopping cart, checkout workflow, and backend integration.',
+      tech: ['Angular', 'ASP.NET Core', 'SQL Server'],
+      type: 'Client Project',
+      role: 'Full-Stack Developer',
+      year: '2025',
+      status: 'Production',
+      featured: true,
+      image: 'assets/whitelight.PNG',
+      link: 'https://whitelightstore.com/'
+    },
+    {
+      title: 'Abdullah AS Real Estate',
+      description:
+        'A responsive real estate platform for browsing property listings in Istanbul, built with Angular and Firebase with fast navigation and a mobile-friendly interface.',
+      tech: [
+        'Angular',
+        'Firebase',
+        'Firestore',
+        'Firebase Auth',
+        'Firebase Storage'
+      ],
+      type: 'Client Project',
+      role: 'Frontend Developer',
+      year: '2025',
+      status: 'Live',
+      featured: true,
+      image: 'assets/realstate1.PNG',
+      link: 'https://realstate-phi-smoky.vercel.app'
+    },
+    {
+      title: 'Internal Business Systems',
+      description:
+        'Contributing to internal business applications involving role-based dashboards, workflows, data-management tools, REST APIs, and integrations with existing systems.',
+      tech: ['Angular', 'ASP.NET Core', 'REST APIs', 'SQL Server'],
+      type: 'Professional Experience',
+      role: 'Full-Stack Developer',
+      year: '2025',
+      status: 'Confidential',
+      featured: false
+    },
+    {
+      title: 'Camera-Based Attendance System',
+      description:
+        'A graduation project that uses scheduled camera capture to record classroom attendance automatically through a web application operating on a local network.',
+      tech: ['Web Application', 'Camera Integration', 'Automation'],
+      type: 'Personal Project',
+      role: 'Graduation Project Developer',
+      year: '2023',
+      status: 'Academic',
+      featured: false
+    }
+  ];
 
-  {
-    title: 'Camera-based Attendance System',
-    description:
-      'Graduation project: web-based attendance system using a camera to capture presence every 15 minutes and log attendance automatically on a local network.',
-    tech: ['Web App', 'Camera Integration', 'Automation'],
-    type: 'Personal Project',
-    role: 'Graduation Project – Developer',
-    year: '2023'
-  },
-  {
-    title: 'Real Estate Listing Prototype',
-    description:
-      'Early prototype for a real estate web application with property listings and basic filters. Built as a local-only demo; code and deployment are no longer available, but it reflects my early experience with building data-driven UIs.',
-    tech: ['Web App', 'Listing UI', 'Filters'],
-    type: 'Personal Project',
-    role: 'Frontend Developer',
-    year: '2023'
-  },
-  {
-    title: 'Internal Business Systems (Confidential)',
-    description:
-      'Part of an internal team working on dashboards, workflows, and tools for process automation. Project details are confidential, but work includes complex UI, APIs, and integrations.',
-    tech: ['Angular', '.NET Core', 'REST APIs', 'SQL Server'],
-    type: 'Experience',
-    role: 'Full-Stack Developer (Company)',
-    year: '2025'
+  get featuredProjects(): Project[] {
+    return this.projects.filter(project => project.featured);
   }
-];
 
+  get additionalProjects(): Project[] {
+    return this.projects.filter(project => !project.featured);
+  }
+
+  getProjectTypeClass(type: ProjectType): string {
+    switch (type) {
+      case 'Client Project':
+        return 'client-project';
+
+      case 'Professional Experience':
+        return 'professional-project';
+
+      case 'Personal Project':
+        return 'personal-project';
+
+      default:
+        return '';
+    }
+  }
+
+  getStatusClass(status: ProjectStatus): string {
+    return `status-${status.toLowerCase()}`;
+  }
 }

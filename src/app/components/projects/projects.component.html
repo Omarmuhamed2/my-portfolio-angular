@@ -1,31 +1,200 @@
 <section id="projects" class="projects-section reveal">
-  <h2 class="section-title">Projects</h2>
+  <div class="section-heading">
+    <span class="section-kicker">Selected Work</span>
 
-  <div class="projects-grid">
-    <div class="project-card" *ngFor="let p of projects">
+    <h2 class="section-title">
+      Projects built for
+      <span>real-world use.</span>
+    </h2>
 
-      <div class="project-header">
-        <div>
-          <span class="project-type" [ngClass]="p.type === 'Client Project' ? 'client' : 'personal'">
-            {{ p.type }}
-          </span>
-          <h3 class="project-title">{{ p.title }}</h3>
+    <p class="section-description">
+      A selection of client, professional, and academic projects developed with
+      a focus on usability, responsive design, and maintainable architecture.
+    </p>
+  </div>
+
+  <!-- Featured client projects -->
+  <div class="featured-projects">
+    <article
+      class="featured-project-card"
+      *ngFor="let project of featuredProjects; let i = index"
+    >
+      <!-- Project image -->
+      <a
+        *ngIf="project.image && project.link"
+        class="project-image-link"
+        [href]="project.link"
+        target="_blank"
+        rel="noopener noreferrer"
+        [attr.aria-label]="'Open ' + project.title + ' live website'"
+      >
+        <div class="project-image-wrapper">
+          <img
+            [src]="project.image"
+            [alt]="project.title + ' website preview'"
+            class="project-image"
+            loading="lazy"
+          />
+
+          <div class="project-image-overlay">
+            <span>View Live Website</span>
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M7 17 17 7M8 7h9v9"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
         </div>
-        <span class="project-year">{{ p.year }}</span>
+      </a>
+
+      <!-- Project content -->
+      <div class="featured-project-content">
+        <div class="project-top-row">
+          <div class="project-badges">
+            <span
+              class="project-type"
+              [ngClass]="getProjectTypeClass(project.type)"
+            >
+              {{ project.type }}
+            </span>
+
+            <span
+              class="project-status"
+              [ngClass]="getStatusClass(project.status)"
+            >
+              <span class="status-dot"></span>
+              {{ project.status }}
+            </span>
+          </div>
+
+          <span class="project-year">
+            {{ project.year }}
+          </span>
+        </div>
+
+        <span class="project-number">
+          {{ (i + 1).toString().padStart(2, '0') }}
+        </span>
+
+        <h3 class="project-title">
+          {{ project.title }}
+        </h3>
+
+        <p class="project-role">
+          {{ project.role }}
+        </p>
+
+        <p class="project-description">
+          {{ project.description }}
+        </p>
+
+        <div class="project-tech">
+          <span *ngFor="let technology of project.tech">
+            {{ technology }}
+          </span>
+        </div>
+
+        <div class="project-actions">
+          <a
+            *ngIf="project.link"
+            [href]="project.link"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-button primary-button"
+          >
+            <span>View Live Website</span>
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M7 17 17 7M8 7h9v9"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+
+          <a
+            *ngIf="project.github"
+            [href]="project.github"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-button secondary-button"
+          >
+            View Code
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Additional projects -->
+  <div class="additional-projects-heading">
+    <div>
+      <span class="additional-label">More experience</span>
+      <h3>Additional Projects</h3>
+    </div>
+
+    <span class="additional-count">
+      {{ additionalProjects.length }} Projects
+    </span>
+  </div>
+
+  <div class="additional-projects-grid">
+    <article
+      class="additional-project-card"
+      *ngFor="let project of additionalProjects; let i = index"
+    >
+      <div class="additional-project-header">
+        <div class="additional-project-icon" aria-hidden="true">
+          {{ (i + 3).toString().padStart(2, '0') }}
+        </div>
+
+        <span
+          class="project-status"
+          [ngClass]="getStatusClass(project.status)"
+        >
+          <span class="status-dot"></span>
+          {{ project.status }}
+        </span>
       </div>
 
-      <p class="project-role">{{ p.role }}</p>
-      <p class="project-desc">{{ p.description }}</p>
+      <span
+        class="project-type"
+        [ngClass]="getProjectTypeClass(project.type)"
+      >
+        {{ project.type }}
+      </span>
+
+      <h3>{{ project.title }}</h3>
+
+      <p class="project-role">
+        {{ project.role }} · {{ project.year }}
+      </p>
+
+      <p class="project-description">
+        {{ project.description }}
+      </p>
 
       <div class="project-tech">
-        <span *ngFor="let t of p.tech">{{ t }}</span>
+        <span *ngFor="let technology of project.tech">
+          {{ technology }}
+        </span>
       </div>
-
-      <div class="project-links">
-        <a *ngIf="p.github" [href]="p.github" target="_blank">Code</a>
-        <a *ngIf="p.link" [href]="p.link" target="_blank">Live</a>
-      </div>
-
-    </div>
+    </article>
   </div>
 </section>
