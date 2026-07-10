@@ -1,6 +1,6 @@
 [build]
-  command = "ng build"
-  publish = "dist/portfolio"
+  command = "npm run build"
+  publish = "dist/dev-portfolio"
 
 [[redirects]]
   from = "/*"
