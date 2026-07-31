@@ -1,72 +1,304 @@
-<section id="skills" class="skills-section reveal">
+<section
+  id="skills"
+  class="skills-section reveal"
+>
+  <!-- Heading -->
+
   <div class="section-heading">
-    <span class="section-kicker">Technical Expertise</span>
+    <div class="heading-index">
+      <span>02</span>
 
-    <h2 class="section-title">
-      Technologies I use to build
-      <span>complete web solutions.</span>
-    </h2>
+      <span class="heading-line"></span>
+    </div>
 
-    <p class="section-description">
-      My core stack covers frontend development, backend engineering,
-      databases, API integration, and the tools required to take an application
-      from planning to deployment.
-    </p>
+    <div class="heading-content">
+      <span class="section-kicker">
+        {{
+          languageService.t(
+            'skills.kicker'
+          )
+        }}
+      </span>
+
+      <h2 class="section-title">
+        {{
+          languageService.t(
+            'skills.titleStart'
+          )
+        }}
+
+        <span>
+          {{
+            languageService.t(
+              'skills.titleAccent'
+            )
+          }}
+        </span>
+      </h2>
+
+      <p class="section-description">
+        {{
+          languageService.t(
+            'skills.description'
+          )
+        }}
+      </p>
+    </div>
   </div>
 
-  <div class="skills-grid">
+  <!-- Interactive skills explorer -->
+
+  <div class="skills-explorer">
+    <!-- Categories -->
+
+    <aside class="skills-navigation">
+      <div class="navigation-heading">
+        <span>
+          {{
+            languageService.t(
+              'skills.categoriesLabel'
+            )
+          }}
+        </span>
+
+        <span>
+          {{
+            skillCategories.length
+              .toString()
+              .padStart(2, '0')
+          }}
+        </span>
+      </div>
+
+      <button
+        type="button"
+        class="category-button"
+        *ngFor="
+          let category of skillCategories;
+          let i = index
+        "
+        [class.active]="
+          selectedCategoryIndex === i
+        "
+        [attr.aria-pressed]="
+          selectedCategoryIndex === i
+        "
+        (click)="selectCategory(i)"
+      >
+        <span class="category-number">
+          {{
+            (i + 1)
+              .toString()
+              .padStart(2, '0')
+          }}
+        </span>
+
+        <span class="category-information">
+          <strong>
+            {{
+              languageService.t(
+                category.titleKey
+              )
+            }}
+          </strong>
+
+          <small>
+            {{ category.skills.length }}
+            technologies
+          </small>
+        </span>
+
+        <span class="category-short-name">
+          {{ category.shortName }}
+        </span>
+      </button>
+    </aside>
+
+    <!-- Selected category -->
+
     <article
-      class="skill-card"
-      *ngFor="let category of skillCategories; let i = index"
+      class="skill-details"
+      [attr.data-category]="
+        selectedCategory.shortName
+      "
     >
-      <div class="skill-card-header">
-        <div class="skill-icon" aria-hidden="true">
-          <span>{{ category.shortName }}</span>
+      <div
+        class="details-background"
+        aria-hidden="true"
+      >
+        {{
+          selectedCategory.shortName
+        }}
+      </div>
+
+      <div class="details-header">
+        <div class="details-icon">
+          {{
+            selectedCategory.shortName
+          }}
         </div>
 
-        <div class="skill-heading">
-          <span class="skill-number">
-            {{ (i + 1).toString().padStart(2, '0') }}
+        <div class="details-heading">
+          <span class="selected-label">
+            {{
+              languageService.t(
+                'skills.selectedLabel'
+              )
+            }}
           </span>
 
-          <h3>{{ category.title }}</h3>
+          <h3>
+            {{
+              languageService.t(
+                selectedCategory.titleKey
+              )
+            }}
+          </h3>
 
-          <p>{{ category.description }}</p>
+          <p>
+            {{
+              languageService.t(
+                selectedCategory.descriptionKey
+              )
+            }}
+          </p>
         </div>
       </div>
 
-      <div class="skill-divider"></div>
+      <div class="details-divider"></div>
 
-      <ul class="skill-list">
+      <ul class="skills-list">
         <li
-          *ngFor="let skill of category.skills"
-          class="skill-pill"
+          class="skill-item"
+          *ngFor="
+            let skill of selectedCategory.skills;
+            let i = index;
+            trackBy: trackBySkillName
+          "
           [class.core-skill]="skill.core"
+          [style.--skill-index]="i"
         >
+          <span class="skill-index">
+            {{
+              (i + 1)
+                .toString()
+                .padStart(2, '0')
+            }}
+          </span>
+
+          <span class="skill-name">
+            {{ skill.name }}
+          </span>
+
           <span
             *ngIf="skill.core"
-            class="core-dot"
-            aria-hidden="true"
-          ></span>
+            class="core-label"
+          >
+            <span class="core-dot"></span>
 
-          {{ skill.name }}
+            {{
+              languageService.t(
+                'skills.coreLabel'
+              )
+            }}
+          </span>
         </li>
       </ul>
 
       <div class="skill-usage">
-        <span class="usage-label">Used for</span>
+        <div class="usage-icon">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 19V8M4 8l4-4M4 8h8a8 8 0 0 1 8 8v3"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
 
-        <p>{{ category.usage }}</p>
+        <div>
+          <span>
+            {{
+              languageService.t(
+                'skills.usageLabel'
+              )
+            }}
+          </span>
+
+          <p>
+            {{
+              languageService.t(
+                selectedCategory.usageKey
+              )
+            }}
+          </p>
+        </div>
       </div>
-
-      <span class="card-decoration" aria-hidden="true">
-        {{ category.shortName }}
-      </span>
     </article>
   </div>
 
+  <!-- Workflow -->
+
+  <div class="workflow-section">
+    <div class="workflow-heading">
+      <span>
+        {{
+          languageService.t(
+            'skills.workflowLabel'
+          )
+        }}
+      </span>
+
+      <span class="workflow-heading-line"></span>
+    </div>
+
+    <div class="workflow-list">
+      <div
+        class="workflow-item"
+        *ngFor="
+          let step of workflowSteps;
+          let i = index
+        "
+      >
+        <span class="workflow-number">
+          {{ step.number }}
+        </span>
+
+        <strong>
+          {{
+            languageService.t(
+              step.labelKey
+            )
+          }}
+        </strong>
+
+        <span
+          *ngIf="
+            i <
+            workflowSteps.length - 1
+          "
+          class="workflow-arrow"
+          aria-hidden="true"
+        >
+          →
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Continuous improvement -->
+
   <div class="skills-note">
-    <div class="skills-note-icon" aria-hidden="true">
+    <div
+      class="skills-note-icon"
+      aria-hidden="true"
+    >
       <svg
         viewBox="0 0 24 24"
         fill="none"
@@ -101,13 +333,28 @@
     </div>
 
     <div>
-      <strong>Continuous improvement</strong>
+      <strong>
+        {{
+          languageService.t(
+            'skills.noteTitle'
+          )
+        }}
+      </strong>
 
       <p>
-        I continue improving my Angular and ASP.NET Core skills through
-        production work, client projects, and practical application development.
+        {{
+          languageService.t(
+            'skills.noteDescription'
+          )
+        }}
       </p>
     </div>
+
+    <span
+      class="skills-note-decoration"
+      aria-hidden="true"
+    >
+      ++
+    </span>
   </div>
 </section>
-

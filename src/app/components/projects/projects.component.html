@@ -1,43 +1,139 @@
-<section id="projects" class="projects-section reveal">
+<section
+  id="projects"
+  class="projects-section reveal"
+>
+  <!-- Section heading -->
+
   <div class="section-heading">
-    <span class="section-kicker">Selected Work</span>
+    <div class="heading-index">
+      <span>03</span>
 
-    <h2 class="section-title">
-      Projects built for
-      <span>real-world use.</span>
-    </h2>
+      <span class="heading-line"></span>
+    </div>
 
-    <p class="section-description">
-      A selection of client, professional, and academic projects developed with
-      a focus on usability, responsive design, and maintainable architecture.
+    <div class="heading-content">
+      <span class="section-kicker">
+        {{ uiText.kicker }}
+      </span>
+
+      <h2 class="section-title">
+        {{ uiText.titleStart }}
+
+        <span>
+          {{ uiText.titleAccent }}
+        </span>
+      </h2>
+
+      <p class="section-description">
+        {{ uiText.description }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Filters -->
+
+  <div class="projects-toolbar">
+    <div
+      class="project-filters"
+      role="group"
+      aria-label="Project filters"
+    >
+      <button
+        type="button"
+        class="filter-button"
+        *ngFor="let filter of filters"
+        [class.active]="
+          activeFilter === filter
+        "
+        [attr.aria-pressed]="
+          activeFilter === filter
+        "
+        (click)="setFilter(filter)"
+      >
+        <span>
+          {{ uiText.filters[filter] }}
+        </span>
+
+        <strong>
+          {{ getFilterCount(filter) }}
+        </strong>
+      </button>
+    </div>
+
+    <p
+      class="projects-result"
+      aria-live="polite"
+    >
+      {{ uiText.showing }}
+
+      <strong>
+        {{ filteredProjects.length }}
+      </strong>
+
+      {{ uiText.of }}
+
+      <strong>
+        {{ projects.length }}
+      </strong>
+
+      {{ uiText.results }}
     </p>
   </div>
 
-  <!-- Featured client projects -->
-  <div class="featured-projects">
+  <!-- Featured projects -->
+
+  <div
+    class="featured-projects"
+    *ngIf="
+      featuredProjects.length > 0
+    "
+  >
     <article
-      class="featured-project-card"
-      *ngFor="let project of featuredProjects; let i = index"
+      class="featured-project"
+      *ngFor="
+        let project of featuredProjects;
+        let i = index;
+        trackBy: trackByProjectId
+      "
+      [style.--project-index]="i"
     >
-      <!-- Project image -->
-      <a
-        *ngIf="project.image && project.link"
-        class="project-image-link"
-        [href]="project.link"
-        target="_blank"
-        rel="noopener noreferrer"
-        [attr.aria-label]="'Open ' + project.title + ' live website'"
-      >
-        <div class="project-image-wrapper">
+      <!-- Image -->
+
+      <div class="project-media">
+        <a
+          *ngIf="
+            project.image &&
+            project.link
+          "
+          class="project-image-link"
+          [href]="project.link"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="
+            uiText.openWebsiteAria +
+            ' ' +
+            text(project.title)
+          "
+        >
           <img
             [src]="project.image"
-            [alt]="project.title + ' website preview'"
+            [alt]="
+              text(project.title) +
+              ' website preview'
+            "
             class="project-image"
             loading="lazy"
           />
 
-          <div class="project-image-overlay">
-            <span>View Live Website</span>
+          <span
+            class="project-image-shade"
+            aria-hidden="true"
+          ></span>
+
+          <span class="project-preview">
+            <span>
+              {{ uiText.previewLabel }}
+            </span>
 
             <svg
               viewBox="0 0 24 24"
@@ -52,55 +148,126 @@
                 stroke-linejoin="round"
               />
             </svg>
-          </div>
+          </span>
+        </a>
+
+        <div class="media-top">
+          <span class="featured-label">
+            <span
+              class="featured-dot"
+            ></span>
+
+            {{ uiText.featuredLabel }}
+          </span>
+
+          <span class="project-number">
+            {{
+              getProjectNumber(
+                project
+              )
+            }}
+          </span>
         </div>
-      </a>
 
-      <!-- Project content -->
-      <div class="featured-project-content">
-        <div class="project-top-row">
-          <div class="project-badges">
+        <div class="media-bottom">
+          <span
+            class="project-status"
+            [ngClass]="
+              getStatusClass(
+                project.status
+              )
+            "
+          >
             <span
-              class="project-type"
-              [ngClass]="getProjectTypeClass(project.type)"
-            >
-              {{ project.type }}
-            </span>
+              class="status-dot"
+            ></span>
 
-            <span
-              class="project-status"
-              [ngClass]="getStatusClass(project.status)"
-            >
-              <span class="status-dot"></span>
-              {{ project.status }}
-            </span>
-          </div>
+            {{
+              uiText.statuses[
+                project.status
+              ]
+            }}
+          </span>
 
           <span class="project-year">
             {{ project.year }}
           </span>
         </div>
+      </div>
 
-        <span class="project-number">
-          {{ (i + 1).toString().padStart(2, '0') }}
-        </span>
+      <!-- Content -->
+
+      <div class="featured-content">
+        <div class="project-type-row">
+          <span
+            class="project-type"
+            [ngClass]="
+              getProjectTypeClass(
+                project.type
+              )
+            "
+          >
+            {{
+              uiText.projectTypes[
+                project.type
+              ]
+            }}
+          </span>
+
+          <span class="project-role">
+            {{ text(project.role) }}
+          </span>
+        </div>
 
         <h3 class="project-title">
-          {{ project.title }}
+          {{ text(project.title) }}
         </h3>
 
-        <p class="project-role">
-          {{ project.role }}
-        </p>
-
         <p class="project-description">
-          {{ project.description }}
+          {{ text(project.description) }}
         </p>
 
-        <div class="project-tech">
-          <span *ngFor="let technology of project.tech">
-            {{ technology }}
+        <div class="project-highlights">
+          <span class="content-label">
+            {{ uiText.highlightsLabel }}
           </span>
+
+          <ul>
+            <li
+              *ngFor="
+                let highlight of
+                  project.highlights
+              "
+            >
+              <span
+                class="highlight-icon"
+                aria-hidden="true"
+              >
+                ✓
+              </span>
+
+              <span>
+                {{ text(highlight) }}
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="technology-section">
+          <span class="content-label">
+            {{ uiText.technologiesLabel }}
+          </span>
+
+          <div class="project-technologies">
+            <span
+              *ngFor="
+                let technology of
+                  project.tech
+              "
+            >
+              {{ technology }}
+            </span>
+          </div>
         </div>
 
         <div class="project-actions">
@@ -111,7 +278,9 @@
             rel="noopener noreferrer"
             class="project-button primary-button"
           >
-            <span>View Live Website</span>
+            <span>
+              {{ uiText.viewLive }}
+            </span>
 
             <svg
               viewBox="0 0 24 24"
@@ -135,7 +304,7 @@
             rel="noopener noreferrer"
             class="project-button secondary-button"
           >
-            View Code
+            {{ uiText.viewCode }}
           </a>
         </div>
       </div>
@@ -143,58 +312,166 @@
   </div>
 
   <!-- Additional projects -->
-  <div class="additional-projects-heading">
-    <div>
-      <span class="additional-label">More experience</span>
-      <h3>Additional Projects</h3>
+
+  <div
+    class="additional-projects"
+    *ngIf="
+      additionalProjects.length > 0
+    "
+  >
+    <div class="additional-heading">
+      <div>
+        <span>
+          {{ uiText.moreExperience }}
+        </span>
+
+        <h3>
+          {{ uiText.additionalTitle }}
+        </h3>
+      </div>
+
+      <span class="additional-count">
+        {{ additionalProjects.length }}
+
+        {{
+          additionalProjects.length === 1
+            ? uiText.projectSingular
+            : uiText.projectPlural
+        }}
+      </span>
     </div>
 
-    <span class="additional-count">
-      {{ additionalProjects.length }} Projects
-    </span>
-  </div>
+    <div class="additional-grid">
+      <article
+        class="additional-card"
+        *ngFor="
+          let project of additionalProjects;
+          let i = index;
+          trackBy: trackByProjectId
+        "
+        [style.--project-index]="i"
+      >
+        <div class="additional-card-header">
+          <span class="additional-number">
+            {{
+              getProjectNumber(
+                project
+              )
+            }}
+          </span>
 
-  <div class="additional-projects-grid">
-    <article
-      class="additional-project-card"
-      *ngFor="let project of additionalProjects; let i = index"
-    >
-      <div class="additional-project-header">
-        <div class="additional-project-icon" aria-hidden="true">
-          {{ (i + 3).toString().padStart(2, '0') }}
+          <span
+            class="project-status"
+            [ngClass]="
+              getStatusClass(
+                project.status
+              )
+            "
+          >
+            <span
+              class="status-dot"
+            ></span>
+
+            {{
+              uiText.statuses[
+                project.status
+              ]
+            }}
+          </span>
         </div>
 
         <span
-          class="project-status"
-          [ngClass]="getStatusClass(project.status)"
+          class="project-type"
+          [ngClass]="
+            getProjectTypeClass(
+              project.type
+            )
+          "
         >
-          <span class="status-dot"></span>
-          {{ project.status }}
+          {{
+            uiText.projectTypes[
+              project.type
+            ]
+          }}
         </span>
-      </div>
 
-      <span
-        class="project-type"
-        [ngClass]="getProjectTypeClass(project.type)"
-      >
-        {{ project.type }}
-      </span>
+        <h3>
+          {{ text(project.title) }}
+        </h3>
 
-      <h3>{{ project.title }}</h3>
+        <p class="additional-role">
+          {{ text(project.role) }}
 
-      <p class="project-role">
-        {{ project.role }} · {{ project.year }}
-      </p>
+          <span aria-hidden="true">
+            ·
+          </span>
 
-      <p class="project-description">
-        {{ project.description }}
-      </p>
+          {{ project.year }}
+        </p>
 
-      <div class="project-tech">
-        <span *ngFor="let technology of project.tech">
-          {{ technology }}
-        </span>
-      </div>
-    </article>
+        <p class="additional-description">
+          {{ text(project.description) }}
+        </p>
+
+        <ul class="additional-highlights">
+          <li
+            *ngFor="
+              let highlight of
+                project.highlights
+            "
+          >
+            {{ text(highlight) }}
+          </li>
+        </ul>
+
+        <div class="project-technologies">
+          <span
+            *ngFor="
+              let technology of
+                project.tech
+            "
+          >
+            {{ technology }}
+          </span>
+        </div>
+
+        <div
+          class="additional-decoration"
+          aria-hidden="true"
+        >
+          {{
+            getProjectNumber(
+              project
+            )
+          }}
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+
+  <div
+    class="projects-empty-state"
+    *ngIf="!hasProjects"
+  >
+    <div class="empty-icon">
+      &lt;/&gt;
+    </div>
+
+    <h3>
+      {{ uiText.noProjectsTitle }}
+    </h3>
+
+    <p>
+      {{ uiText.noProjectsDescription }}
+    </p>
+
+    <button
+      type="button"
+      (click)="setFilter('all')"
+    >
+      {{ uiText.filters.all }}
+    </button>
   </div>
 </section>

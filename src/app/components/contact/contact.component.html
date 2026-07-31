@@ -1,43 +1,63 @@
-<section id="contact" class="contact-section reveal">
-  <div class="contact-background" aria-hidden="true">
+<section
+  id="contact"
+  class="contact-section reveal"
+>
+  <div
+    class="contact-background"
+    aria-hidden="true"
+  >
     <span class="contact-glow"></span>
+
+    <span class="contact-grid"></span>
   </div>
 
-  <!-- Section heading -->
   <div class="section-heading">
-    <span class="section-kicker">Get in touch</span>
+    <div class="heading-index">
+      <span>07</span>
 
-    <h2 class="section-title">
-      Have a project in mind?
-      <span>Let’s build it together.</span>
-    </h2>
+      <span class="heading-line"></span>
+    </div>
 
-    <p class="section-description">
-      Whether you need a business dashboard, e-commerce platform, internal
-      management system, or a complete full-stack web application, feel free to
-      reach out and discuss your requirements.
-    </p>
+    <div class="heading-content">
+      <span class="section-kicker">
+        {{ uiText.kicker }}
+      </span>
+
+      <h2 class="section-title">
+        {{ uiText.titleStart }}
+
+        <span>
+          {{ uiText.titleAccent }}
+        </span>
+      </h2>
+
+      <p class="section-description">
+        {{ uiText.description }}
+      </p>
+    </div>
   </div>
 
   <div class="contact-layout">
-    <!-- Main CTA card -->
-    <div class="contact-main-card">
+    <!-- Main CTA -->
+
+    <article class="contact-main">
       <div class="availability-status">
         <span class="availability-dot"></span>
-        Available for selected freelance projects
+
+        {{ uiText.availability }}
       </div>
 
-      <h3>Let’s discuss your next web project.</h3>
+      <h3>
+        {{ uiText.cardTitle }}
+      </h3>
 
-      <p>
-        Tell me about your idea, the problem you want to solve, and the features
-        you need. I’ll help you define the right technical solution using
-        Angular and ASP.NET Core.
+      <p class="contact-description">
+        {{ uiText.cardDescription }}
       </p>
 
       <div class="contact-actions">
         <a
-          href="https://wa.me/201029328465?text=Hi%20Omar%2C%20I%20would%20like%20to%20discuss%20a%20web%20development%20project."
+          [href]="whatsappUrl"
           target="_blank"
           rel="noopener noreferrer"
           class="contact-button whatsapp-button"
@@ -52,11 +72,13 @@
             />
           </svg>
 
-          <span>Start on WhatsApp</span>
+          <span>
+            {{ uiText.whatsapp }}
+          </span>
         </a>
 
         <a
-          href="mailto:omarmuhammedd49@gmail.com?subject=Web%20Development%20Project%20Inquiry"
+          [href]="emailUrl"
           class="contact-button email-button"
         >
           <svg
@@ -79,23 +101,60 @@
             />
           </svg>
 
-          <span>Send an Email</span>
+          <span>
+            {{ uiText.email }}
+          </span>
         </a>
       </div>
 
       <div class="project-types">
-        <span>Dashboards</span>
-        <span>E-commerce</span>
-        <span>Business Systems</span>
-        <span>REST APIs</span>
-      </div>
-    </div>
+        <span
+          *ngFor="
+            let type of projectTypes
+          "
+        >
+          <span class="type-dot"></span>
 
-    <!-- Contact details -->
-    <div class="contact-side">
+          {{ type }}
+        </span>
+      </div>
+
+      <div class="contact-meta">
+        <div>
+          <span>
+            {{ uiText.responseLabel }}
+          </span>
+
+          <strong>
+            {{ uiText.responseValue }}
+          </strong>
+        </div>
+
+        <div>
+          <span>
+            {{ uiText.locationLabel }}
+          </span>
+
+          <strong>
+            {{ uiText.locationValue }}
+          </strong>
+        </div>
+      </div>
+
+      <span
+        class="contact-decoration"
+        aria-hidden="true"
+      >
+        &lt;/&gt;
+      </span>
+    </article>
+
+    <!-- Contact side -->
+
+    <aside class="contact-side">
       <a
-        href="tel:+201010105272"
-        class="contact-info-card"
+        [href]="'tel:' + phoneNumber"
+        class="contact-info"
         aria-label="Call Omar Mohamed"
       >
         <div class="contact-icon">
@@ -115,9 +174,17 @@
         </div>
 
         <div class="contact-info-content">
-          <span class="contact-label">Phone</span>
-          <strong>+201029328465</strong>
-          <small>Call or contact through WhatsApp</small>
+          <span>
+            {{ uiText.phoneLabel }}
+          </span>
+
+          <strong>
+            {{ phoneNumber }}
+          </strong>
+
+          <small>
+            {{ uiText.phoneDescription }}
+          </small>
         </div>
 
         <svg
@@ -137,8 +204,8 @@
       </a>
 
       <a
-        href="mailto:omarmuhammedd49@gmail.com?subject=Web%20Development%20Project%20Inquiry"
-        class="contact-info-card"
+        [href]="emailUrl"
+        class="contact-info"
         aria-label="Email Omar Mohamed"
       >
         <div class="contact-icon">
@@ -164,9 +231,17 @@
         </div>
 
         <div class="contact-info-content">
-          <span class="contact-label">Email</span>
-          <strong>omarmuhammedd49@gmail.com</strong>
-          <small>For projects and professional opportunities</small>
+          <span>
+            {{ uiText.emailLabel }}
+          </span>
+
+          <strong>
+            {{ emailAddress }}
+          </strong>
+
+          <small>
+            {{ uiText.emailDescription }}
+          </small>
         </div>
 
         <svg
@@ -185,25 +260,27 @@
         </svg>
       </a>
 
-      <!-- Social links -->
-      <div class="contact-social-card">
-        <div class="social-heading">
-          <div>
-            <span class="contact-label">Professional profiles</span>
-            <p>Connect with me on social platforms.</p>
-          </div>
-        </div>
+      <div class="social-card">
+        <span class="social-label">
+          {{ uiText.profilesLabel }}
+        </span>
+
+        <p>
+          {{ uiText.profilesDescription }}
+        </p>
 
         <div class="social-links">
-          <!-- LinkedIn -->
           <a
             href="https://www.linkedin.com/in/omar-muhamed-552ba5325/"
             target="_blank"
             rel="noopener noreferrer"
-            class="social-link linkedin-link"
-            aria-label="Visit Omar Mohamed on LinkedIn"
+            aria-label="LinkedIn"
           >
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
               <path
                 d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6C1.12 6 0 4.88 0 3.5C0 2.12 1.12 1 2.5 1C3.88 1 4.98 2.12 4.98 3.5ZM.22 23.01h4.56V7.98H.22v15.03ZM7.98 7.98h4.35v2.04h.06c.54-1.06 1.84-2.17 3.82-2.17 4.36 0 4.8 2.85 4.8 6.47V23h-4.56v-8.02c0-1.91-.04-4.36-2.44-4.36-2.44 0-2.78 2.1-2.78 4.22V23H6.67V7.98h1.31Z"
               />
@@ -212,15 +289,17 @@
             <span>LinkedIn</span>
           </a>
 
-          <!-- Instagram -->
           <a
             href="https://www.instagram.com/omaarmuhaamedd?igsh=aHhvZHZ4dHpidnJz&utm_source=qr"
             target="_blank"
             rel="noopener noreferrer"
-            class="social-link"
-            aria-label="Visit Omar Mohamed on Instagram"
+            aria-label="Instagram"
           >
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
               <path
                 d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 2 .3 2.4.5.6.3 1 .6 1.4 1.1.4.4.8.8 1.1 1.4.2.4.4 1.2.5 2.4.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 2-.5 2.4-.3.6-.6 1-1.1 1.4-.4.4-.8.8-1.4 1.1-.4.2-1.2.4-2.4.5-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-2-.3-2.4-.5-.6-.3-1-.6-1.4-1.1-.4-.4-.8-.8-1.1-1.4-.2-.4-.4-1.2-.5-2.4C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-2 .5-2.4.3-.6.6-1 1.1-1.4.4-.4.8-.8 1.4-1.1.4-.2 1.2-.4 2.4-.5C8.4 2.2 8.8 2.2 12 2.2Zm0 3.6A6.2 6.2 0 1 0 18.2 12 6.2 6.2 0 0 0 12 5.8Zm0 10.2A4 4 0 1 1 16 12a4 4 0 0 1-4 4Zm6.4-11.8A1.4 1.4 0 1 0 19.8 5.6a1.4 1.4 0 0 0-1.4-1.4Z"
               />
@@ -229,15 +308,17 @@
             <span>Instagram</span>
           </a>
 
-          <!-- Facebook -->
           <a
             href="https://www.facebook.com/share/17Ztu3mkWt/?mibextid=wwXIfr"
             target="_blank"
             rel="noopener noreferrer"
-            class="social-link"
-            aria-label="Visit Omar Mohamed on Facebook"
+            aria-label="Facebook"
           >
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
               <path
                 d="M22.675 0H1.325C.597 0 0 .59 0 1.318v21.364C0 23.41.597 24 1.325 24H12.82v-9.294H9.692V11.16h3.128V8.414c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.464.098 2.794.142v3.24h-1.92c-1.505 0-1.797.716-1.797 1.763v2.316h3.594l-.468 3.546h-3.126V24h6.127C23.403 24 24 23.41 24 22.682V1.318C24 .59 23.403 0 22.675 0Z"
               />
@@ -247,6 +328,6 @@
           </a>
         </div>
       </div>
-    </div>
+    </aside>
   </div>
 </section>

@@ -1,44 +1,113 @@
-<section id="about" class="about-section reveal">
+<section
+  id="about"
+  class="about-section reveal"
+>
+  <!-- Section heading -->
+
   <div class="section-heading">
-    <span class="section-kicker">About Me</span>
+    <div class="heading-index">
+      <span>01</span>
 
-    <h2 class="section-title">
-      Building reliable web solutions for
-      <span>real business needs.</span>
-    </h2>
+      <span class="heading-line"></span>
+    </div>
 
-    <p class="section-description">
-      I combine frontend development, backend engineering, and practical
-      business thinking to build complete web applications.
-    </p>
+    <div class="heading-content">
+      <span class="section-kicker">
+        {{
+          languageService.t(
+            'about.kicker'
+          )
+        }}
+      </span>
+
+      <h2 class="section-title">
+        {{
+          languageService.t(
+            'about.titleStart'
+          )
+        }}
+
+        <span>
+          {{
+            languageService.t(
+              'about.titleAccent'
+            )
+          }}
+        </span>
+      </h2>
+
+      <p class="section-description">
+        {{
+          languageService.t(
+            'about.description'
+          )
+        }}
+      </p>
+    </div>
   </div>
 
-  <div class="about-card">
-    <!-- Main information -->
-    <div class="about-content">
+  <!-- Main about layout -->
+
+  <div class="about-layout">
+    <!-- Story -->
+
+    <article class="about-story">
+      <div
+        class="story-decoration"
+        aria-hidden="true"
+      >
+        &lt;/&gt;
+      </div>
+
       <p class="about-intro">
-        I’m <strong>Omar Mohamed</strong>, a Full-Stack Developer specializing
-        in <strong>Angular</strong> and <strong>ASP.NET Core</strong>.
+        {{
+          languageService.t(
+            'about.introStart'
+          )
+        }}
+
+        <strong>
+          Omar Mohamed,
+        </strong>
+
+        {{
+          languageService.t(
+            'about.introRole'
+          )
+        }}
       </p>
 
-      <p class="about-text">
-        I build responsive dashboards, e-commerce platforms, internal business
-        systems, authentication solutions, and secure REST APIs. My goal is not
-        only to write code, but to create maintainable solutions that support
-        real users and business processes.
+      <p class="about-paragraph">
+        {{
+          languageService.t(
+            'about.paragraphOne'
+          )
+        }}
       </p>
 
-      <p class="about-text">
-        Alongside my freelance work, I currently contribute to internal business
-        applications involving complex dashboards, approval workflows, data
-        management, and integrations with existing systems. While the project
-        details are confidential, the experience has strengthened my ability to
-        work with production systems and real business requirements.
+      <p class="about-paragraph">
+        {{
+          languageService.t(
+            'about.paragraphTwo'
+          )
+        }}
       </p>
 
       <div class="about-actions">
-        <a href="#projects" class="about-link primary-link">
-          Explore my projects
+        <a
+          href="#projects"
+          class="about-button primary-button"
+          (click)="
+            scrollToProjects($event)
+          "
+        >
+          <span>
+            {{
+              languageService.t(
+                'about.explore'
+              )
+            }}
+          </span>
 
           <svg
             viewBox="0 0 24 24"
@@ -56,81 +125,292 @@
         </a>
 
         <a
-          href="https://wa.me/201010105272?text=Hi%20Omar%2C%20I%20would%20like%20to%20discuss%20a%20web%20development%20project."
+          [href]="whatsappUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="about-link secondary-link"
+          class="about-button secondary-button"
         >
-          Discuss a project
+          <span class="button-dot"></span>
+
+          <span>
+            {{
+              languageService.t(
+                'about.discuss'
+              )
+            }}
+          </span>
         </a>
       </div>
+    </article>
+
+    <!-- Developer snapshot -->
+
+    <aside class="about-snapshot">
+      <div class="snapshot-header">
+        <div>
+          <span class="snapshot-label">
+            {{
+              languageService.t(
+                'about.snapshotLabel'
+              )
+            }}
+          </span>
+
+          <strong>Omar Mohamed</strong>
+        </div>
+
+        <span class="snapshot-code">
+          OM-01
+        </span>
+      </div>
+
+      <div class="snapshot-statistics">
+        <div
+          class="statistic-item"
+          *ngFor="
+            let statistic of statistics;
+            let i = index
+          "
+        >
+          <span class="statistic-number">
+            {{
+              (i + 1)
+                .toString()
+                .padStart(2, '0')
+            }}
+          </span>
+
+          <strong>
+            {{
+              languageService.t(
+                statistic.valueKey
+              )
+            }}
+          </strong>
+
+          <p>
+            {{
+              languageService.t(
+                statistic.labelKey
+              )
+            }}
+          </p>
+        </div>
+      </div>
+
+      <div class="snapshot-status">
+        <span class="status-dot"></span>
+
+        <span>
+          {{
+            languageService.t(
+              'about.status'
+            )
+          }}
+        </span>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Technologies -->
+
+  <div class="technology-section">
+    <div class="technology-heading">
+      <span>
+        {{
+          languageService.t(
+            'about.stackLabel'
+          )
+        }}
+      </span>
+
+      <span class="technology-count">
+        {{ technologies.length }}
+      </span>
     </div>
 
-    <!-- Main technologies -->
-    <div class="about-stack">
-      <span class="stack-label">Core technologies</span>
+    <div class="technology-list">
+      <span
+        class="technology-item"
+        *ngFor="
+          let technology of technologies;
+          let i = index
+        "
+        [style.--technology-index]="i"
+      >
+        <span class="technology-dot"></span>
 
-      <div class="about-badges">
-        <span>Angular</span>
-        <span>TypeScript</span>
-        <span>ASP.NET Core</span>
-        <span>C#</span>
-        <span>REST APIs</span>
-        <span>Entity Framework</span>
-        <span>SQL Server</span>
-        <span>Git</span>
-      </div>
+        {{ technology }}
+      </span>
     </div>
   </div>
 
   <!-- Capabilities -->
-  <div class="about-capabilities">
-    <article class="capability-card">
-      <div class="capability-number">01</div>
 
-      <div class="capability-content">
-        <h3>Complete Development</h3>
-        <p>
-          Building both the Angular interface and the ASP.NET Core backend as
-          one complete solution.
-        </p>
-      </div>
-    </article>
+  <div class="capabilities-section">
+    <div class="capabilities-heading">
+      <span>
+        {{
+          languageService.t(
+            'about.capabilitiesLabel'
+          )
+        }}
+      </span>
 
-    <article class="capability-card">
-      <div class="capability-number">02</div>
+      <span class="capabilities-line"></span>
+    </div>
 
-      <div class="capability-content">
-        <h3>Business-Focused Systems</h3>
-        <p>
-          Developing dashboards, workflows, management tools, and applications
-          designed around real business operations.
-        </p>
-      </div>
-    </article>
+    <div class="capabilities-list">
+      <article
+        class="capability-item"
+        *ngFor="
+          let capability of capabilities;
+          let i = index
+        "
+        [style.--capability-index]="i"
+      >
+        <div class="capability-number">
+          {{ capability.number }}
+        </div>
 
-    <article class="capability-card">
-      <div class="capability-number">03</div>
+        <div
+          class="capability-icon"
+          aria-hidden="true"
+        >
+          <!-- Development icon -->
 
-      <div class="capability-content">
-        <h3>Maintainable Architecture</h3>
-        <p>
-          Structuring applications with reusable components, clear separation
-          of concerns, and scalable backend services.
-        </p>
-      </div>
-    </article>
+          <svg
+            *ngIf="
+              capability.icon ===
+              'development'
+            "
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+          >
+            <path
+              d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
 
-    <article class="capability-card">
-      <div class="capability-number">04</div>
+          <!-- Business icon -->
 
-      <div class="capability-content">
-        <h3>Production Experience</h3>
-        <p>
-          Working with live client projects and internal applications that
-          require reliability, security, and continuous improvement.
-        </p>
-      </div>
-    </article>
+          <svg
+            *ngIf="
+              capability.icon ===
+              'business'
+            "
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+          >
+            <path
+              d="M4 20V10M10 20V4M16 20v-7M22 20H2"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+          <!-- Architecture icon -->
+
+          <svg
+            *ngIf="
+              capability.icon ===
+              'architecture'
+            "
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+          >
+            <rect
+              x="3"
+              y="3"
+              width="7"
+              height="7"
+              rx="2"
+              stroke-width="1.7"
+            />
+
+            <rect
+              x="14"
+              y="3"
+              width="7"
+              height="7"
+              rx="2"
+              stroke-width="1.7"
+            />
+
+            <rect
+              x="8.5"
+              y="14"
+              width="7"
+              height="7"
+              rx="2"
+              stroke-width="1.7"
+            />
+
+            <path
+              d="M6.5 10v2h11v-2M12 12v2"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            />
+          </svg>
+
+          <!-- Production icon -->
+
+          <svg
+            *ngIf="
+              capability.icon ===
+              'production'
+            "
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+          >
+            <path
+              d="M12 3 4 7v5c0 4.7 3.1 7.9 8 9 4.9-1.1 8-4.3 8-9V7l-8-4Z"
+              stroke-width="1.7"
+              stroke-linejoin="round"
+            />
+
+            <path
+              d="m8.5 12 2.2 2.2 4.8-5"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+        <div class="capability-content">
+          <h3>
+            {{
+              languageService.t(
+                capability.titleKey
+              )
+            }}
+          </h3>
+
+          <p>
+            {{
+              languageService.t(
+                capability.descriptionKey
+              )
+            }}
+          </p>
+        </div>
+
+        <span
+          class="capability-arrow"
+          aria-hidden="true"
+        >
+          ↗
+        </span>
+      </article>
+    </div>
   </div>
 </section>

@@ -1,25 +1,48 @@
-<section id="education" class="edu-section reveal">
+<section
+  id="education"
+  class="education-section reveal"
+>
   <div class="section-heading">
-    <span class="section-kicker">Academic Background</span>
+    <div class="heading-index">
+      <span>05</span>
 
-    <h2 class="section-title">
-      My
-      <span>Education</span>
-    </h2>
+      <span class="heading-line"></span>
+    </div>
 
-    <p class="section-description">
-      My academic background provided a strong foundation in computer science,
-      software development, databases, and problem-solving.
-    </p>
+    <div class="heading-content">
+      <span class="section-kicker">
+        {{ uiText.kicker }}
+      </span>
+
+      <h2 class="section-title">
+        {{ uiText.titleStart }}
+
+        <span>
+          {{ uiText.titleAccent }}
+        </span>
+      </h2>
+
+      <p class="section-description">
+        {{ uiText.description }}
+      </p>
+    </div>
   </div>
 
-  <article class="edu-card">
-    <div class="edu-header">
-      <div class="edu-icon" aria-hidden="true">
+  <article class="education-card">
+    <div
+      class="education-decoration"
+      aria-hidden="true"
+    >
+      EDU
+    </div>
+
+    <div class="education-header">
+      <div class="education-icon">
         <svg
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
+          aria-hidden="true"
         >
           <path
             d="m3 9 9-5 9 5-9 5-9-5Z"
@@ -28,7 +51,7 @@
           />
 
           <path
-            d="M7 12v4.5c2.8 2 7.2 2 10 0V12"
+            d="M7 12v4.5c3.3 2 6.7 2 10 0V12"
             stroke-width="1.7"
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -42,53 +65,104 @@
         </svg>
       </div>
 
-      <div class="edu-heading-content">
-        <span class="edu-type">Bachelor’s Degree</span>
+      <div class="education-heading">
+        <span class="education-type">
+          {{ uiText.educationLabel }}
+        </span>
 
-        <h3>B.Sc. in Information Technology & Computing</h3>
+        <h3>
+          {{ text(education.degree) }}
+        </h3>
 
-        <p class="edu-university">
-          Arab Open University
-          <span>Egypt</span>
+        <p class="education-university">
+          {{
+            text(
+              education.university
+            )
+          }}
+
+          <span>
+            {{
+              text(
+                education.location
+              )
+            }}
+          </span>
         </p>
       </div>
 
-      <div class="edu-honor">
-        Second Class Honors
+      <span class="education-honor">
+        {{ uiText.honor }}
+      </span>
+    </div>
+
+    <p class="education-description">
+      {{
+        text(
+          education.description
+        )
+      }}
+    </p>
+
+    <div class="education-details">
+      <div class="detail-item">
+        <span>
+          {{ uiText.periodLabel }}
+        </span>
+
+        <strong>
+          {{
+            text(
+              education.period
+            )
+          }}
+        </strong>
+      </div>
+
+      <div class="detail-item">
+        <span>
+          {{ uiText.specializationLabel }}
+        </span>
+
+        <strong>
+          {{
+            text(
+              education.specialization
+            )
+          }}
+        </strong>
+      </div>
+
+      <div class="detail-item">
+        <span>
+          {{ uiText.gradeLabel }}
+        </span>
+
+        <strong>
+          {{
+            text(
+              education.grade
+            )
+          }}
+        </strong>
       </div>
     </div>
 
-    <div class="edu-divider"></div>
+    <div class="education-foundations">
+      <span class="foundations-label">
+        {{ uiText.foundationsLabel }}
+      </span>
 
-    <div class="edu-details">
-      <div class="edu-detail-item">
-        <span class="detail-label">Academic Track</span>
-        <strong>Computer Science</strong>
-      </div>
-
-      <div class="edu-detail-item">
-        <span class="detail-label">Degree Validation</span>
-        <strong>Validated by The Open University, UK</strong>
-      </div>
-
-      <div class="edu-detail-item">
-        <span class="detail-label">Primary Focus</span>
-        <strong>Software & Web Development</strong>
+      <div>
+        <span
+          *ngFor="
+            let foundation of
+              education.foundations
+          "
+        >
+          {{ foundation }}
+        </span>
       </div>
     </div>
-
-    <div class="edu-foundation">
-      <span class="foundation-label">Academic foundation</span>
-
-      <div class="foundation-tags">
-        <span>Programming</span>
-        <span>Software Engineering</span>
-        <span>Database Systems</span>
-        <span>Web Development</span>
-        <span>Problem Solving</span>
-      </div>
-    </div>
-
-    <span class="edu-decoration" aria-hidden="true">AOU</span>
   </article>
 </section>

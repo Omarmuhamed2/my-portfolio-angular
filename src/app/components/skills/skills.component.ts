@@ -1,5 +1,14 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {
+  Component
+} from '@angular/core';
+
+import {
+  CommonModule
+} from '@angular/common';
+
+import {
+  LanguageService
+} from '../../core/services/language.service';
 
 interface SkillItem {
   name: string;
@@ -7,11 +16,16 @@ interface SkillItem {
 }
 
 interface SkillCategory {
-  title: string;
+  titleKey: string;
+  descriptionKey: string;
+  usageKey: string;
   shortName: string;
-  description: string;
-  usage: string;
   skills: SkillItem[];
+}
+
+interface WorkflowStep {
+  number: string;
+  labelKey: string;
 }
 
 @Component({
@@ -22,81 +36,241 @@ interface SkillCategory {
   styleUrls: ['./skills.component.scss']
 })
 export class SkillsComponent {
-  readonly skillCategories: SkillCategory[] = [
+  selectedCategoryIndex = 0;
+
+  readonly workflowSteps:
+    WorkflowStep[] = [
     {
-      title: 'Frontend Development',
+      number: '01',
+      labelKey:
+        'skills.workflowOne'
+    },
+    {
+      number: '02',
+      labelKey:
+        'skills.workflowTwo'
+    },
+    {
+      number: '03',
+      labelKey:
+        'skills.workflowThree'
+    },
+    {
+      number: '04',
+      labelKey:
+        'skills.workflowFour'
+    },
+    {
+      number: '05',
+      labelKey:
+        'skills.workflowFive'
+    }
+  ];
+
+  readonly skillCategories:
+    SkillCategory[] = [
+    {
+      titleKey:
+        'skills.frontendTitle',
+
       shortName: 'FE',
-      description:
-        'Responsive, maintainable, and user-focused web interfaces.',
-      usage:
-        'Dashboards, e-commerce interfaces, admin panels, forms, and responsive web applications.',
+
+      descriptionKey:
+        'skills.frontendDescription',
+
+      usageKey:
+        'skills.frontendUsage',
+
       skills: [
-        { name: 'Angular', core: true },
-        { name: 'TypeScript', core: true },
-        { name: 'RxJS', core: true },
-        { name: 'Angular Routing' },
-        { name: 'Reactive Forms' },
-        { name: 'HTTP Client' },
-        { name: 'Route Guards' },
-        { name: 'HTML5' },
-        { name: 'SCSS' },
-        { name: 'Responsive Design' }
+        {
+          name: 'Angular',
+          core: true
+        },
+        {
+          name: 'TypeScript',
+          core: true
+        },
+        {
+          name: 'RxJS',
+          core: true
+        },
+        {
+          name: 'Angular Routing'
+        },
+        {
+          name: 'Reactive Forms'
+        },
+        {
+          name: 'HTTP Client'
+        },
+        {
+          name: 'Route Guards'
+        },
+        {
+          name: 'HTML5'
+        },
+        {
+          name: 'SCSS'
+        },
+        {
+          name: 'Responsive Design'
+        }
       ]
     },
+
     {
-      title: 'Backend Engineering',
+      titleKey:
+        'skills.backendTitle',
+
       shortName: 'BE',
-      description:
-        'Secure APIs, authentication, integrations, and business logic.',
-      usage:
-        'REST APIs, authentication systems, role-based access, application services, and backend integrations.',
+
+      descriptionKey:
+        'skills.backendDescription',
+
+      usageKey:
+        'skills.backendUsage',
+
       skills: [
-        { name: 'ASP.NET Core', core: true },
-        { name: 'C#', core: true },
-        { name: 'RESTful APIs', core: true },
-        { name: 'Entity Framework Core', core: true },
-        { name: 'JWT Authentication' },
-        { name: 'Role-Based Authorization' },
-        { name: 'LINQ' },
-        { name: 'Dependency Injection' },
-        { name: 'Swagger' }
+        {
+          name: 'ASP.NET Core',
+          core: true
+        },
+        {
+          name: 'C#',
+          core: true
+        },
+        {
+          name: 'RESTful APIs',
+          core: true
+        },
+        {
+          name: 'Entity Framework Core',
+          core: true
+        },
+        {
+          name: 'JWT Authentication'
+        },
+        {
+          name: 'Role-Based Authorization'
+        },
+        {
+          name: 'LINQ'
+        },
+        {
+          name: 'Dependency Injection'
+        },
+        {
+          name: 'Swagger'
+        }
       ]
     },
+
     {
-      title: 'Database & Data',
+      titleKey:
+        'skills.databaseTitle',
+
       shortName: 'DB',
-      description:
-        'Structured data storage and reliable application data access.',
-      usage:
-        'Relational database design, application data management, reporting, filtering, and backend persistence.',
+
+      descriptionKey:
+        'skills.databaseDescription',
+
+      usageKey:
+        'skills.databaseUsage',
+
       skills: [
-        { name: 'SQL Server', core: true },
-        { name: 'Database Design', core: true },
-        { name: 'Relational Databases' },
-        { name: 'Entity Relationships' },
-        { name: 'SQL Queries' },
-        { name: 'Migrations' },
-        { name: 'MySQL' }
+        {
+          name: 'SQL Server',
+          core: true
+        },
+        {
+          name: 'Database Design',
+          core: true
+        },
+        {
+          name: 'Relational Databases'
+        },
+        {
+          name: 'Entity Relationships'
+        },
+        {
+          name: 'SQL Queries'
+        },
+        {
+          name: 'Migrations'
+        },
+        {
+          name: 'MySQL'
+        }
       ]
     },
+
     {
-      title: 'Tools & Workflow',
+      titleKey:
+        'skills.toolsTitle',
+
       shortName: 'TL',
-      description:
-        'Development, debugging, API testing, and collaboration tools.',
-      usage:
-        'Source control, API testing, debugging, interface planning, and daily development workflow.',
+
+      descriptionKey:
+        'skills.toolsDescription',
+
+      usageKey:
+        'skills.toolsUsage',
+
       skills: [
-        { name: 'Git', core: true },
-        { name: 'GitHub', core: true },
-        { name: 'Postman', core: true },
-        { name: 'Visual Studio' },
-        { name: 'Visual Studio Code' },
-        { name: 'Swagger' },
-        { name: 'Figma' },
-        { name: 'Firebase' }
+        {
+          name: 'Git',
+          core: true
+        },
+        {
+          name: 'GitHub',
+          core: true
+        },
+        {
+          name: 'Postman',
+          core: true
+        },
+        {
+          name: 'Visual Studio'
+        },
+        {
+          name: 'Visual Studio Code'
+        },
+        {
+          name: 'Swagger'
+        },
+        {
+          name: 'Figma'
+        },
+        {
+          name: 'Firebase'
+        }
       ]
     }
   ];
-}
 
+  constructor(
+    readonly languageService:
+      LanguageService
+  ) {}
+
+  get selectedCategory():
+    SkillCategory {
+    return this.skillCategories[
+      this.selectedCategoryIndex
+    ];
+  }
+
+  selectCategory(
+    index: number
+  ): void {
+    this.selectedCategoryIndex =
+      index;
+  }
+
+  trackBySkillName(
+    index: number,
+    skill: SkillItem
+  ): string {
+    return skill.name;
+  }
+}
