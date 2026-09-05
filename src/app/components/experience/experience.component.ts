@@ -1,15 +1,20 @@
 import {
-  Component
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject
 } from '@angular/core';
 
-import {
-  CommonModule
-} from '@angular/common';
+
 
 import {
   LanguageService,
   PortfolioLanguage
 } from '../../core/services/language.service';
+
+import {
+  TechIconComponent
+} from '../../core/components/tech-icon/tech-icon.component';
 
 interface LocalizedText {
   en: string;
@@ -42,11 +47,11 @@ interface ExperienceUiText {
 }
 
 @Component({
-  selector: 'app-experience',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './experience.component.html',
-  styleUrls: ['./experience.component.scss']
+    selector: 'app-experience',
+    imports: [TechIconComponent],
+    templateUrl: './experience.component.html',
+    styleUrls: ['./experience.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ExperienceComponent {
   readonly experiences:
@@ -174,21 +179,19 @@ export class ExperienceComponent {
     }
   ];
 
-  constructor(
-    readonly languageService:
-      LanguageService
-  ) {}
+  readonly languageService =
+    inject(LanguageService);
 
-  get currentLanguage():
-    PortfolioLanguage {
-    return this.languageService
-      .currentLanguage();
-  }
+  readonly currentLanguage =
+    computed<PortfolioLanguage>(() =>
+      this.languageService
+        .currentLanguage()
+    );
 
-  get uiText():
-    ExperienceUiText {
+  readonly uiText =
+    computed<ExperienceUiText>(() => {
     if (
-      this.currentLanguage === 'ar'
+      this.currentLanguage() === 'ar'
     ) {
       return {
         kicker: 'الخبرة العملية',
@@ -246,13 +249,13 @@ export class ExperienceComponent {
       experienceLabel:
         'Career timeline'
     };
-  }
+  });
 
   text(
     value: LocalizedText
   ): string {
     return value[
-      this.currentLanguage
+      this.currentLanguage()
     ];
   }
 

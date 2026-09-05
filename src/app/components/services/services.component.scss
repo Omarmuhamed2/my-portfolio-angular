@@ -1,0 +1,506 @@
+:host {
+  display: block;
+}
+
+.services-section {
+  position: relative;
+
+  width: min(
+    var(--container),
+    100%
+  );
+
+  margin-inline: auto;
+
+  padding:
+    var(--section-padding)
+    var(--page-padding);
+}
+
+/* ========================================
+   Heading — shared pattern with the other
+   sections so the page keeps one rhythm.
+======================================== */
+
+.section-heading {
+  max-width: 920px;
+  margin-bottom: 54px;
+
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  align-items: flex-start;
+  gap: 25px;
+}
+
+.heading-index {
+  padding-top: 7px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.heading-index > span:first-child {
+  color: var(--primary);
+
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.heading-line {
+  width: 1px;
+  height: 75px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      var(--primary),
+      transparent
+    );
+}
+
+.heading-content {
+  min-width: 0;
+}
+
+.section-kicker {
+  display: inline-block;
+  margin-bottom: 13px;
+
+  color: var(--primary);
+
+  font-size: 0.72rem;
+  font-weight: 760;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  max-width: 850px;
+  margin: 0;
+
+  color: var(--text-main);
+
+  font-size:
+    clamp(
+      2.1rem,
+      4.5vw,
+      3.65rem
+    );
+
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+
+  text-wrap: balance;
+}
+
+:host-context(html[dir='rtl'])
+.section-title {
+  letter-spacing: -0.018em;
+  line-height: 1.3;
+}
+
+.section-title span {
+  display: block;
+  margin-top: 4px;
+
+  background:
+    var(--gradient-text);
+
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  color: transparent;
+
+  -webkit-text-fill-color:
+    transparent;
+}
+
+.section-description {
+  max-width: 700px;
+  margin: 19px 0 0;
+
+  color: var(--text-muted);
+
+  font-size: 0.98rem;
+  line-height: 1.8;
+}
+
+/* ========================================
+   Cards
+======================================== */
+
+.services-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(340px, 1fr)
+    );
+
+  gap: 18px;
+}
+
+.service-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 30px 28px 32px;
+
+  display: flex;
+  flex-direction: column;
+
+  border:
+    1px solid
+    var(--border);
+
+  border-radius: 22px;
+
+  background: var(--surface);
+
+  /* Tilt comes from appTilt; the lift is the hover state. */
+  transform:
+    perspective(900px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translateY(var(--lift, 0px));
+
+  transition:
+    transform 0.4s
+      cubic-bezier(0.22, 0.68, 0.28, 1),
+    border-color var(--transition-normal),
+    background var(--transition-normal);
+}
+
+/*
+  Cursor-tracked spotlight. The card only paints a radial
+  glow at --pointer-x / --pointer-y, which the directive
+  writes as plain custom properties — no layout, no repaint
+  of anything but this one element.
+*/
+.service-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.service-card::before {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  border-radius: inherit;
+
+  background:
+    radial-gradient(
+      340px circle at
+      var(--pointer-x, 50%)
+      var(--pointer-y, 0%),
+      var(--spotlight),
+      transparent 62%
+    );
+
+  opacity: 0;
+
+  transition:
+    opacity var(--transition-normal);
+}
+
+.service-card:hover {
+  --lift: -5px;
+
+  border-color: var(--border-strong);
+  background: var(--surface-strong);
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+.service-top {
+  margin-bottom: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.service-number {
+  color: var(--text-faint);
+
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.service-icon {
+  width: 44px;
+  height: 44px;
+
+  display: inline-grid;
+  place-items: center;
+
+  border:
+    1px solid
+    var(--accent-line);
+
+  border-radius: 13px;
+
+  background: var(--accent-soft);
+
+  color: var(--primary);
+}
+
+.service-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.service-title {
+  margin: 0 0 11px;
+
+  color: var(--text-main);
+
+  font-size: 1.14rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.service-description {
+  margin: 0 0 24px;
+
+  color: var(--text-muted);
+
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.service-includes {
+  margin-bottom: 13px;
+  padding-top: 20px;
+
+  display: block;
+
+  border-top:
+    1px solid
+    var(--border);
+
+  color: var(--text-faint);
+
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.service-list {
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.service-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  color: var(--text-soft);
+
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.service-list li > span {
+  flex: none;
+
+  width: 5px;
+  height: 5px;
+
+  margin-top: 8px;
+
+  border-radius: 50%;
+
+  background: var(--primary);
+}
+
+/* ========================================
+   Closing prompt
+======================================== */
+
+.services-cta {
+  margin-top: 22px;
+  padding: 32px 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 26px;
+
+  border:
+    1px solid
+    var(--border);
+
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      120deg,
+      var(--accent-soft),
+      transparent 58%
+    ),
+    var(--surface);
+}
+
+.services-cta-copy {
+  min-width: 0;
+  max-width: 560px;
+}
+
+.services-cta-copy h3 {
+  margin: 0 0 8px;
+
+  color: var(--text-main);
+
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.services-cta-copy p {
+  margin: 0;
+
+  color: var(--text-muted);
+
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.services-cta-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cta-primary,
+.cta-secondary {
+  min-height: 47px;
+  padding: 0 21px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  border-radius: 13px;
+
+  font-size: 0.88rem;
+  font-weight: 650;
+  text-decoration: none;
+
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.cta-primary {
+  border: 1px solid transparent;
+
+  background: var(--gradient-main);
+
+  color: #14100a;
+}
+
+.cta-primary svg {
+  width: 16px;
+  height: 16px;
+
+  transition:
+    transform var(--transition-fast);
+}
+
+:host-context(html[dir='rtl'])
+.cta-primary svg {
+  transform: scaleX(-1);
+}
+
+.cta-primary:hover {
+  transform: translateY(-2px);
+}
+
+.cta-primary:hover svg {
+  transform: translateX(3px);
+}
+
+:host-context(html[dir='rtl'])
+.cta-primary:hover svg {
+  transform: scaleX(-1) translateX(3px);
+}
+
+.cta-secondary {
+  border:
+    1px solid
+    var(--border-strong);
+
+  background: transparent;
+
+  color: var(--text-soft);
+}
+
+.cta-secondary:hover {
+  border-color: var(--primary);
+  color: var(--text-main);
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   Responsive
+======================================== */
+
+@media (max-width: 760px) {
+  .section-heading {
+    margin-bottom: 42px;
+    gap: 18px;
+  }
+
+  .heading-line {
+    height: 54px;
+  }
+
+  .service-card {
+    padding: 26px 22px 28px;
+  }
+
+  .services-cta {
+    padding: 26px 22px;
+  }
+
+  .services-cta-actions {
+    width: 100%;
+  }
+
+  .cta-primary,
+  .cta-secondary {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}

@@ -100,7 +100,7 @@
   text-wrap: balance;
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .section-title {
   letter-spacing: -0.018em;
   line-height: 1.3;
@@ -178,7 +178,7 @@ html[dir='rtl']
     );
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .about-story {
   background:
     linear-gradient(
@@ -195,7 +195,7 @@ html[dir='rtl']
   right: 28px;
 
   color:
-    rgba(148, 163, 184, 0.05);
+    rgba(255, 255, 255, 0.05);
 
   font-size:
     clamp(
@@ -211,7 +211,7 @@ html[dir='rtl']
   pointer-events: none;
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .story-decoration {
   right: auto;
   left: 28px;
@@ -310,7 +310,7 @@ html[dir='rtl']
 
   box-shadow:
     0 14px 34px
-    rgba(79, 70, 229, 0.2);
+    rgba(201, 120, 79, 0.2);
 }
 
 .primary-button:hover {
@@ -318,19 +318,19 @@ html[dir='rtl']
 
   box-shadow:
     0 19px 42px
-    rgba(79, 70, 229, 0.3);
+    rgba(201, 120, 79, 0.3);
 }
 
 .primary-button:hover svg {
   transform: translateX(4px);
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .primary-button svg {
   transform: scaleX(-1);
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .primary-button:hover svg {
   transform:
     scaleX(-1)
@@ -348,10 +348,10 @@ html[dir='rtl']
 
 .secondary-button:hover {
   border-color:
-    rgba(34, 197, 94, 0.5);
+    rgba(108, 196, 138, 0.5);
 
   background:
-    rgba(34, 197, 94, 0.07);
+    rgba(108, 196, 138, 0.07);
 
   color: var(--text-main);
 
@@ -368,13 +368,13 @@ html[dir='rtl']
 
   box-shadow:
     0 0 0 4px
-    rgba(34, 197, 94, 0.1);
+    rgba(108, 196, 138, 0.1);
 }
 
 .about-button:focus-visible {
   outline:
     3px solid
-    rgba(56, 189, 248, 0.35);
+    rgba(233, 185, 73, 0.35);
 
   outline-offset: 4px;
 }
@@ -420,12 +420,12 @@ html[dir='rtl']
   border-radius: 50%;
 
   background:
-    rgba(56, 189, 248, 0.07);
+    rgba(233, 185, 73, 0.07);
 
   pointer-events: none;
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .about-snapshot::after {
   right: auto;
   left: -95px;
@@ -564,7 +564,7 @@ html[dir='rtl']
 
   box-shadow:
     0 0 0 5px
-    rgba(34, 197, 94, 0.1);
+    rgba(108, 196, 138, 0.1);
 }
 
 /* ========================================
@@ -616,10 +616,62 @@ html[dir='rtl']
   font-weight: 750;
 }
 
-.technology-list {
+/*
+  The stack scrolls instead of wrapping onto three lines: it
+  reads as one continuous band and saves the vertical space that
+  a wrapped grid of pills was eating.
+*/
+.technology-marquee {
+  overflow: hidden;
+
+  -webkit-mask-image:
+    linear-gradient(
+      90deg,
+      transparent,
+      #000 5%,
+      #000 95%,
+      transparent
+    );
+
+  mask-image:
+    linear-gradient(
+      90deg,
+      transparent,
+      #000 5%,
+      #000 95%,
+      transparent
+    );
+}
+
+.technology-track {
+  width: max-content;
+
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 9px;
+
+  padding-block: 4px;
+
+  animation:
+    technology-scroll 30s linear infinite;
+}
+
+.technology-marquee:hover
+.technology-track,
+.technology-marquee:focus-within
+.technology-track {
+  animation-play-state: paused;
+}
+
+@keyframes technology-scroll {
+  to {
+    /* Exactly half: the second copy lands where the first began. */
+    transform: translateX(calc(-50% - 4.5px));
+  }
+}
+
+.technology-item {
+  flex: none;
 }
 
 .technology-item {
@@ -651,10 +703,10 @@ html[dir='rtl']
 
 .technology-item:hover {
   border-color:
-    rgba(56, 189, 248, 0.45);
+    rgba(233, 185, 73, 0.45);
 
   background:
-    rgba(56, 189, 248, 0.08);
+    rgba(233, 185, 73, 0.08);
 
   color: var(--text-main);
 
@@ -671,7 +723,7 @@ html[dir='rtl']
 
   box-shadow:
     0 0 0 4px
-    rgba(56, 189, 248, 0.08);
+    rgba(233, 185, 73, 0.08);
 }
 
 /* ========================================
@@ -713,7 +765,7 @@ html[dir='rtl']
     );
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .capabilities-line {
   background:
     linear-gradient(
@@ -775,7 +827,7 @@ html[dir='rtl']
     transform var(--transition-normal);
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .capability-item::before {
   right: 0;
   left: auto;
@@ -787,17 +839,17 @@ html[dir='rtl']
   background:
     linear-gradient(
       90deg,
-      rgba(56, 189, 248, 0.06),
+      rgba(233, 185, 73, 0.06),
       transparent
     );
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .capability-item:hover {
   background:
     linear-gradient(
       -90deg,
-      rgba(56, 189, 248, 0.06),
+      rgba(233, 185, 73, 0.06),
       transparent
     );
 }
@@ -845,15 +897,15 @@ html[dir='rtl']
 .capability-item:hover
 .capability-icon {
   border-color:
-    rgba(56, 189, 248, 0.42);
+    rgba(233, 185, 73, 0.42);
 
   background:
-    rgba(56, 189, 248, 0.09);
+    rgba(233, 185, 73, 0.09);
 
   transform: rotate(-4deg);
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .capability-item:hover
 .capability-icon {
   transform: rotate(4deg);
@@ -900,7 +952,7 @@ html[dir='rtl']
     translate(3px, -3px);
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .capability-item:hover
 .capability-arrow {
   transform:
@@ -1006,7 +1058,7 @@ html[dir='rtl']
       1px solid var(--border);
   }
 
-  html[dir='rtl']
+  :host-context(html[dir='rtl'])
   .statistic-item {
     border-right: 0;
     border-left:
@@ -1044,7 +1096,7 @@ html[dir='rtl']
   }
 
   .statistic-item,
-  html[dir='rtl']
+  :host-context(html[dir='rtl'])
   .statistic-item {
     padding:
       18px 0;
@@ -1134,4 +1186,30 @@ html[dir='rtl']
   .about-button {
     transition: none;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .technology-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+}
+
+
+/*
+  The dot predates the logos and now stands in for them: it only
+  shows for a technology that has no official mark. `app-tech-icon`
+  renders nothing at all in that case, so `:empty` is what tells the
+  two apart.
+*/
+.technology-item app-tech-icon {
+  --tech-icon-size: 14px;
+  --tech-icon-opacity: 0.8;
+}
+
+.technology-item
+app-tech-icon:not(:empty)
++ .technology-dot {
+  display: none;
 }

@@ -1,5 +1,9 @@
 import {
-  Component
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal
 } from '@angular/core';
 
 import {
@@ -7,9 +11,21 @@ import {
 } from '@angular/common';
 
 import {
+  SpotlightDirective
+} from '../../core/directives/spotlight.directive';
+
+import {
+  TiltDirective
+} from '../../core/directives/tilt.directive';
+
+import {
   LanguageService,
   PortfolioLanguage
 } from '../../core/services/language.service';
+
+import {
+  TechIconComponent
+} from '../../core/components/tech-icon/tech-icon.component';
 
 type ProjectType =
   | 'client'
@@ -89,14 +105,20 @@ interface ProjectsUiText {
 }
 
 @Component({
-  selector: 'app-projects',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './projects.component.html',
-  styleUrls: ['./projects.component.scss']
+    selector: 'app-projects',
+    imports: [CommonModule,
+        SpotlightDirective,
+        TiltDirective, TechIconComponent],
+    templateUrl: './projects.component.html',
+    styleUrls: ['./projects.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ProjectsComponent {
-  activeFilter: ProjectFilter = 'all';
+  readonly languageService =
+    inject(LanguageService);
+
+  readonly activeFilter =
+    signal<ProjectFilter>('all');
 
   readonly filters:
     ProjectFilter[] = [
@@ -153,7 +175,7 @@ export class ProjectsComponent {
       year: '2025',
       status: 'production',
       featured: true,
-      image: 'assets/whitelight.PNG',
+      image: 'assets/whitelight.webp',
       link: 'https://whitelightstore.com/'
     },
 
@@ -204,7 +226,7 @@ export class ProjectsComponent {
       status: 'live',
       featured: true,
       image:
-        'assets/mohamed-ibrahim-portfolio.PNG',
+        'assets/mohamed-ibrahim-portfolio.webp',
       link:
         'https://mohamed-ibrahim-portfolio-gamma.vercel.app/'
     },
@@ -255,7 +277,7 @@ export class ProjectsComponent {
       year: '2025',
       status: 'live',
       featured: true,
-      image: 'assets/realstate1.PNG',
+      image: 'assets/realstate1.webp',
       link:
         'https://realstate-phi-smoky.vercel.app'
     },
@@ -355,20 +377,16 @@ export class ProjectsComponent {
     }
   ];
 
-  constructor(
-    readonly languageService:
-      LanguageService
-  ) {}
+  readonly currentLanguage =
+    computed<PortfolioLanguage>(() =>
+      this.languageService
+        .currentLanguage()
+    );
 
-  get currentLanguage():
-    PortfolioLanguage {
-    return this.languageService
-      .currentLanguage();
-  }
-
-  get uiText(): ProjectsUiText {
+  readonly uiText =
+    computed<ProjectsUiText>(() => {
     if (
-      this.currentLanguage === 'ar'
+      this.currentLanguage() === 'ar'
     ) {
       return {
         kicker: 'أعمال مختارة',
@@ -536,54 +554,53 @@ export class ProjectsComponent {
       noProjectsDescription:
         'Choose another filter to view the available projects.'
     };
-  }
+    });
 
-  get filteredProjects():
-    Project[] {
-    if (
-      this.activeFilter === 'all'
-    ) {
-      return this.projects;
-    }
+  readonly filteredProjects =
+    computed<Project[]>(() => {
+      if (
+        this.activeFilter() === 'all'
+      ) {
+        return this.projects;
+      }
 
-    return this.projects.filter(
-      project =>
-        project.type ===
-        this.activeFilter
+      return this.projects.filter(
+        project =>
+          project.type ===
+          this.activeFilter()
+      );
+    });
+
+  readonly featuredProjects =
+    computed<Project[]>(() =>
+      this.filteredProjects().filter(
+        project => project.featured
+      )
     );
-  }
 
-  get featuredProjects():
-    Project[] {
-    return this.filteredProjects.filter(
-      project => project.featured
+  readonly additionalProjects =
+    computed<Project[]>(() =>
+      this.filteredProjects().filter(
+        project => !project.featured
+      )
     );
-  }
 
-  get additionalProjects():
-    Project[] {
-    return this.filteredProjects.filter(
-      project => !project.featured
+  readonly hasProjects =
+    computed(() =>
+      this.filteredProjects().length > 0
     );
-  }
-
-  get hasProjects(): boolean {
-    return (
-      this.filteredProjects.length > 0
-    );
-  }
 
   setFilter(
     filter: ProjectFilter
   ): void {
-    this.activeFilter = filter;
+    this.activeFilter.set(filter);
   }
 
   text(
     value: LocalizedText
   ): string {
     return value[
-      this.currentLanguage
+      this.currentLanguage()
     ];
   }
 

@@ -96,7 +96,7 @@
   text-wrap: balance;
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .section-title {
   letter-spacing: -0.018em;
   line-height: 1.3;
@@ -163,7 +163,7 @@ html[dir='rtl']
     );
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .courses-summary {
   background:
     linear-gradient(
@@ -283,7 +283,7 @@ html[dir='rtl']
     box-shadow var(--transition-normal);
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .course-main {
   background:
     linear-gradient(
@@ -295,7 +295,7 @@ html[dir='rtl']
 
 .course-main:hover {
   border-color:
-    rgba(56, 189, 248, 0.32);
+    rgba(233, 185, 73, 0.32);
 
   background: var(--surface);
 
@@ -309,7 +309,7 @@ html[dir='rtl']
 .featured-course
 .course-main {
   border-color:
-    rgba(99, 102, 241, 0.28);
+    rgba(217, 142, 74, 0.28);
 }
 
 .course-main::after {
@@ -326,12 +326,12 @@ html[dir='rtl']
   border-radius: 50%;
 
   background:
-    rgba(56, 189, 248, 0.055);
+    rgba(233, 185, 73, 0.055);
 
   pointer-events: none;
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .course-main::after {
   right: auto;
   left: -95px;
@@ -365,12 +365,12 @@ html[dir='rtl']
 
   border:
     1px solid
-    rgba(56, 189, 248, 0.25);
+    rgba(233, 185, 73, 0.25);
 
   border-radius: 15px;
 
   background:
-    rgba(56, 189, 248, 0.08);
+    rgba(233, 185, 73, 0.08);
 
   color: var(--primary);
 }
@@ -489,10 +489,10 @@ html[dir='rtl']
 
 .course-skills span:hover {
   border-color:
-    rgba(56, 189, 248, 0.4);
+    rgba(233, 185, 73, 0.4);
 
   background:
-    rgba(56, 189, 248, 0.07);
+    rgba(233, 185, 73, 0.07);
 
   color: var(--text-main);
 
@@ -564,7 +564,7 @@ html[dir='rtl']
 
   box-shadow:
     0 0 0 5px
-    rgba(34, 197, 94, 0.09);
+    rgba(108, 196, 138, 0.09);
 }
 
 /* ========================================
@@ -691,4 +691,20 @@ html[dir='rtl']
   .course-skills span {
     transition: none;
   }
+}
+
+
+.course-skills span {
+  gap: 6px;
+}
+
+.course-skills app-tech-icon {
+  --tech-icon-size: 13px;
+  --tech-icon-opacity: 0.8;
+}
+
+.course-skills
+span:hover
+app-tech-icon {
+  --tech-icon-opacity: 1;
 }

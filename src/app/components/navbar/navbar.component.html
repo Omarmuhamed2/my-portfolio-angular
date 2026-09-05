@@ -1,7 +1,7 @@
 <header
   class="navbar"
-  [class.navbar--scrolled]="isScrolled"
->
+  [class.navbar--scrolled]="isScrolled()"
+  >
   <div class="navbar-shell">
     <div class="navbar-container">
       <!-- Brand -->
@@ -13,11 +13,11 @@
           languageService.t('nav.homeAria')
         "
         (click)="navigateTo('hero', $event)"
-      >
+        >
         <span
           class="brand-mark"
           aria-hidden="true"
-        >
+          >
           OM
         </span>
 
@@ -26,9 +26,9 @@
 
           <small>
             {{
-              languageService.t(
-                'hero.eyebrow'
-              )
+            languageService.t(
+            'hero.eyebrow'
+            )
             }}
           </small>
         </span>
@@ -39,29 +39,30 @@
       <nav
         class="navbar-links"
         aria-label="Main navigation"
-      >
-        <a
-          *ngFor="let item of navItems"
-          [href]="'#' + item.id"
-          class="nav-link"
+        >
+        @for (item of navItems; track item) {
+          <a
+            [href]="'#' + item.id"
+            class="nav-link"
           [class.active]="
-            activeSection === item.id
+            activeSection() === item.id
           "
           [attr.aria-current]="
-            activeSection === item.id
+            activeSection() === item.id
               ? 'page'
               : null
           "
           (click)="
             navigateTo(item.id, $event)
           "
-        >
-          {{
+            >
+            {{
             languageService.t(
-              item.labelKey
+            item.labelKey
             )
-          }}
-        </a>
+            }}
+          </a>
+        }
       </nav>
 
       <!-- Actions -->
@@ -69,16 +70,17 @@
       <div class="navbar-actions">
         <a
           href="#contact"
+          appMagnetic
           class="navbar-cta"
           (click)="
             navigateTo('contact', $event)
           "
-        >
+          >
           <span>
             {{
-              languageService.t(
-                'nav.cta'
-              )
+            languageService.t(
+            'nav.cta'
+            )
             }}
           </span>
 
@@ -87,13 +89,13 @@
             fill="none"
             stroke="currentColor"
             aria-hidden="true"
-          >
+            >
             <path
               d="M5 12h14M13 6l6 6-6 6"
               stroke-width="1.8"
               stroke-linecap="round"
               stroke-linejoin="round"
-            />
+              />
           </svg>
         </a>
 
@@ -108,12 +110,12 @@
             )
           "
           (click)="toggleLanguage()"
-        >
+          >
           {{
-            languageService
-              .currentLanguage() === 'en'
-              ? 'AR'
-              : 'EN'
+          languageService
+          .currentLanguage() === 'en'
+          ? 'AR'
+          : 'EN'
           }}
         </button>
 
@@ -131,51 +133,52 @@
                   'theme.dark'
                 )
           "
-          (click)="toggleTheme()"
-        >
+          (click)="toggleTheme($event)"
+          >
           <!-- Sun icon -->
 
-          <svg
-            *ngIf="
-              themeService.theme() === 'dark'
-            "
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            aria-hidden="true"
-          >
-            <circle
-              cx="12"
-              cy="12"
-              r="4"
-              stroke-width="1.8"
-            />
-
-            <path
-              d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"
-              stroke-width="1.8"
-              stroke-linecap="round"
-            />
-          </svg>
+          @if (
+            themeService.theme() === 'dark'
+            ) {
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              aria-hidden="true"
+              >
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+                stroke-width="1.8"
+                />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                />
+            </svg>
+          }
 
           <!-- Moon icon -->
 
-          <svg
-            *ngIf="
-              themeService.theme() === 'light'
-            "
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            aria-hidden="true"
-          >
-            <path
-              d="M20.5 14.4A7.7 7.7 0 0 1 9.6 3.5 8.4 8.4 0 1 0 20.5 14.4Z"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
+          @if (
+            themeService.theme() === 'light'
+            ) {
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              aria-hidden="true"
+              >
+              <path
+                d="M20.5 14.4A7.7 7.7 0 0 1 9.6 3.5 8.4 8.4 0 1 0 20.5 14.4Z"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                />
+            </svg>
+          }
         </button>
 
         <!-- Mobile menu button -->
@@ -183,8 +186,8 @@
         <button
           type="button"
           class="navbar-toggle"
-          [class.open]="isMenuOpen"
-          [attr.aria-expanded]="isMenuOpen"
+          [class.open]="isMenuOpen()"
+          [attr.aria-expanded]="isMenuOpen()"
           aria-controls="mobile-navigation"
           [attr.aria-label]="
             languageService.t(
@@ -192,7 +195,7 @@
             )
           "
           (click)="toggleMenu()"
-        >
+          >
           <span></span>
           <span></span>
           <span></span>
@@ -205,75 +208,71 @@
     <nav
       id="mobile-navigation"
       class="navbar-mobile"
-      [class.open]="isMenuOpen"
-      [attr.aria-hidden]="!isMenuOpen"
+      [class.open]="isMenuOpen()"
+      [attr.aria-hidden]="!isMenuOpen()"
       aria-label="Mobile navigation"
-    >
+      >
       <div class="mobile-navigation-content">
-        <a
-          *ngFor="
-            let item of navItems;
-            let i = index
-          "
-          [href]="'#' + item.id"
-          class="mobile-nav-link"
+        @for (item of navItems; track item; let i = $index) {
+          <a
+            [href]="'#' + item.id"
+            class="mobile-nav-link"
           [class.active]="
-            activeSection === item.id
+            activeSection() === item.id
           "
-          [style.--link-index]="i"
+            [style.--link-index]="i"
           [attr.tabindex]="
-            isMenuOpen ? 0 : -1
+            isMenuOpen() ? 0 : -1
           "
           (click)="
             navigateTo(item.id, $event)
           "
-        >
-          <span class="mobile-link-number">
-            {{
+            >
+            <span class="mobile-link-number">
+              {{
               (i + 1)
-                .toString()
-                .padStart(2, '0')
-            }}
-          </span>
-
-          <span>
-            {{
+              .toString()
+              .padStart(2, '0')
+              }}
+            </span>
+            <span>
+              {{
               languageService.t(
-                item.labelKey
+              item.labelKey
               )
-            }}
-          </span>
-
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            aria-hidden="true"
-          >
-            <path
-              d="M5 12h14M13 6l6 6-6 6"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </a>
+              }}
+            </span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              aria-hidden="true"
+              >
+              <path
+                d="M5 12h14M13 6l6 6-6 6"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                />
+            </svg>
+          </a>
+        }
 
         <a
           href="#contact"
           class="mobile-project-button"
           [attr.tabindex]="
-            isMenuOpen ? 0 : -1
+            isMenuOpen() ? 0 : -1
           "
           (click)="
             navigateTo('contact', $event)
           "
-        >
+          >
           <span>
             {{
-              languageService.t(
-                'nav.cta'
-              )
+            languageService.t(
+            'nav.cta'
+            )
             }}
           </span>
 
@@ -282,13 +281,13 @@
             fill="none"
             stroke="currentColor"
             aria-hidden="true"
-          >
+            >
             <path
               d="M5 12h14M13 6l6 6-6 6"
               stroke-width="1.8"
               stroke-linecap="round"
               stroke-linejoin="round"
-            />
+              />
           </svg>
         </a>
       </div>

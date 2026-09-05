@@ -1,27 +1,56 @@
 import { TestBed } from '@angular/core/testing';
+
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
-  beforeEach(() => TestBed.configureTestingModule({
-    declarations: [AppComponent]
-  }));
-
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [AppComponent]
+    }).compileComponents();
   });
 
-  it(`should have as title 'dev-portfolio'`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('dev-portfolio');
+  it('creates the app shell', () => {
+    const fixture =
+      TestBed.createComponent(AppComponent);
+
+    expect(fixture.componentInstance)
+      .toBeTruthy();
   });
 
-  it('should render title', () => {
-    const fixture = TestBed.createComponent(AppComponent);
+  it('renders the navbar and the hero eagerly', () => {
+    const fixture =
+      TestBed.createComponent(AppComponent);
+
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('dev-portfolio app is running!');
+
+    const host =
+      fixture.nativeElement as HTMLElement;
+
+    expect(host.querySelector('app-navbar'))
+      .toBeTruthy();
+
+    expect(host.querySelector('app-hero'))
+      .toBeTruthy();
+  });
+
+  it('exposes a skip link to the main content', () => {
+    const fixture =
+      TestBed.createComponent(AppComponent);
+
+    fixture.detectChanges();
+
+    const host =
+      fixture.nativeElement as HTMLElement;
+
+    const skipLink =
+      host.querySelector<HTMLAnchorElement>(
+        'a.skip-link'
+      );
+
+    expect(skipLink?.getAttribute('href'))
+      .toBe('#main-content');
+
+    expect(host.querySelector('#main-content'))
+      .toBeTruthy();
   });
 });

@@ -1,15 +1,20 @@
 import {
-  Component
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject
 } from '@angular/core';
 
-import {
-  CommonModule
-} from '@angular/common';
+
 
 import {
   LanguageService,
   PortfolioLanguage
 } from '../../core/services/language.service';
+
+import {
+  TechIconComponent
+} from '../../core/components/tech-icon/tech-icon.component';
 
 interface LocalizedText {
   en: string;
@@ -45,11 +50,11 @@ interface CoursesUiText {
 }
 
 @Component({
-  selector: 'app-courses',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './courses.component.html',
-  styleUrls: ['./courses.component.scss']
+    selector: 'app-courses',
+    imports: [TechIconComponent],
+    templateUrl: './courses.component.html',
+    styleUrls: ['./courses.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CoursesComponent {
   readonly courses:
@@ -138,21 +143,19 @@ export class CoursesComponent {
     }
   ];
 
-  constructor(
-    readonly languageService:
-      LanguageService
-  ) {}
+  readonly languageService =
+    inject(LanguageService);
 
-  get currentLanguage():
-    PortfolioLanguage {
-    return this.languageService
-      .currentLanguage();
-  }
+  readonly currentLanguage =
+    computed<PortfolioLanguage>(() =>
+      this.languageService
+        .currentLanguage()
+    );
 
-  get uiText():
-    CoursesUiText {
+  readonly uiText =
+    computed<CoursesUiText>(() => {
     if (
-      this.currentLanguage === 'ar'
+      this.currentLanguage() === 'ar'
     ) {
       return {
         kicker: 'التعلم المستمر',
@@ -211,13 +214,13 @@ export class CoursesComponent {
       coursesLabel:
         'Learning path'
     };
-  }
+  });
 
   text(
     value: LocalizedText
   ): string {
     return value[
-      this.currentLanguage
+      this.currentLanguage()
     ];
   }
 
@@ -225,8 +228,8 @@ export class CoursesComponent {
     type: CourseType
   ): string {
     return type === 'certificate'
-      ? this.uiText.certificate
-      : this.uiText.selfLearning;
+      ? this.uiText().certificate
+      : this.uiText().selfLearning;
   }
 
   trackByCourseId(

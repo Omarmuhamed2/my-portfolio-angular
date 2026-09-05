@@ -100,7 +100,7 @@
   text-wrap: balance;
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .section-title {
   letter-spacing: -0.018em;
   line-height: 1.3;
@@ -214,7 +214,7 @@ html[dir='rtl']
   color: var(--text-main);
 
   background:
-    rgba(56, 189, 248, 0.06);
+    rgba(233, 185, 73, 0.06);
 }
 
 .filter-button.active {
@@ -225,7 +225,7 @@ html[dir='rtl']
 
   box-shadow:
     0 10px 25px
-    rgba(79, 70, 229, 0.2);
+    rgba(201, 120, 79, 0.2);
 }
 
 .filter-button.active strong {
@@ -296,7 +296,7 @@ html[dir='rtl']
 
 .featured-project:hover {
   border-color:
-    rgba(56, 189, 248, 0.32);
+    rgba(233, 185, 73, 0.32);
 
   box-shadow:
     var(--shadow-large);
@@ -359,7 +359,7 @@ html[dir='rtl']
   background:
     linear-gradient(
       to top,
-      rgba(2, 6, 23, 0.78),
+      rgba(6, 6, 8, 0.78),
       transparent 50%
     );
 
@@ -377,8 +377,8 @@ html[dir='rtl']
   background:
     linear-gradient(
       to top,
-      rgba(2, 6, 23, 0.84),
-      rgba(2, 6, 23, 0.08)
+      rgba(6, 6, 8, 0.84),
+      rgba(6, 6, 8, 0.08)
     );
 }
 
@@ -402,7 +402,7 @@ html[dir='rtl']
   border-radius: 12px;
 
   background:
-    rgba(2, 6, 23, 0.78);
+    rgba(6, 6, 8, 0.78);
 
   color: #ffffff;
 
@@ -472,9 +472,9 @@ html[dir='rtl']
   border-radius: 999px;
 
   background:
-    rgba(2, 6, 23, 0.7);
+    rgba(6, 6, 8, 0.7);
 
-  color: #e2e8f0;
+  color: #e8e6e2;
 
   font-size: 0.65rem;
   font-weight: 680;
@@ -488,11 +488,11 @@ html[dir='rtl']
 
   border-radius: 50%;
 
-  background: #38bdf8;
+  background: #e9b949;
 
   box-shadow:
     0 0 0 4px
-    rgba(56, 189, 248, 0.12);
+    rgba(233, 185, 73, 0.12);
 }
 
 .project-number {
@@ -505,7 +505,7 @@ html[dir='rtl']
 
   text-shadow:
     0 4px 14px
-    rgba(2, 6, 23, 0.8);
+    rgba(6, 6, 8, 0.8);
 }
 
 .project-year {
@@ -517,7 +517,7 @@ html[dir='rtl']
 
   text-shadow:
     0 4px 14px
-    rgba(2, 6, 23, 0.8);
+    rgba(6, 6, 8, 0.8);
 }
 
 /* ========================================
@@ -566,30 +566,30 @@ html[dir='rtl']
 
 .type-client {
   border-color:
-    rgba(56, 189, 248, 0.28);
+    rgba(233, 185, 73, 0.28);
 
   background:
-    rgba(56, 189, 248, 0.08);
+    rgba(233, 185, 73, 0.08);
 
   color: var(--primary);
 }
 
 .type-professional {
   border-color:
-    rgba(168, 85, 247, 0.28);
+    rgba(201, 120, 79, 0.28);
 
   background:
-    rgba(168, 85, 247, 0.08);
+    rgba(201, 120, 79, 0.08);
 
-  color: #c084fc;
+  color: #d98e4a;
 }
 
 .type-personal {
   border-color:
-    rgba(34, 197, 94, 0.26);
+    rgba(108, 196, 138, 0.26);
 
   background:
-    rgba(34, 197, 94, 0.07);
+    rgba(108, 196, 138, 0.07);
 
   color: var(--success);
 }
@@ -618,7 +618,7 @@ html[dir='rtl']
   line-height: 1.18;
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .project-title {
   letter-spacing: -0.015em;
   line-height: 1.4;
@@ -689,12 +689,12 @@ html[dir='rtl']
 
   border:
     1px solid
-    rgba(34, 197, 94, 0.22);
+    rgba(108, 196, 138, 0.22);
 
   border-radius: 6px;
 
   background:
-    rgba(34, 197, 94, 0.07);
+    rgba(108, 196, 138, 0.07);
 
   color: var(--success);
 
@@ -729,7 +729,7 @@ html[dir='rtl']
   border-radius: 8px;
 
   background:
-    rgba(15, 23, 42, 0.18);
+    rgba(14, 14, 16, 0.18);
 
   color: var(--text-muted);
 
@@ -743,7 +743,7 @@ html[dir='rtl']
     transform var(--transition-fast);
 }
 
-html[data-theme='light']
+:host-context(html[data-theme='light'])
 .project-technologies span {
   background:
     rgba(255, 255, 255, 0.6);
@@ -751,10 +751,10 @@ html[data-theme='light']
 
 .project-technologies span:hover {
   border-color:
-    rgba(56, 189, 248, 0.4);
+    rgba(233, 185, 73, 0.4);
 
   background:
-    rgba(56, 189, 248, 0.07);
+    rgba(233, 185, 73, 0.07);
 
   color: var(--text-main);
 
@@ -816,13 +816,13 @@ html[data-theme='light']
 
   box-shadow:
     0 13px 32px
-    rgba(79, 70, 229, 0.2);
+    rgba(201, 120, 79, 0.2);
 }
 
 .primary-button:hover {
   box-shadow:
     0 18px 40px
-    rgba(79, 70, 229, 0.3);
+    rgba(201, 120, 79, 0.3);
 
   transform: translateY(-3px);
 }
@@ -843,10 +843,10 @@ html[data-theme='light']
 
 .secondary-button:hover {
   border-color:
-    rgba(56, 189, 248, 0.45);
+    rgba(233, 185, 73, 0.45);
 
   background:
-    rgba(56, 189, 248, 0.07);
+    rgba(233, 185, 73, 0.07);
 
   color: var(--text-main);
 
@@ -858,7 +858,7 @@ html[data-theme='light']
 .filter-button:focus-visible {
   outline:
     3px solid
-    rgba(56, 189, 248, 0.35);
+    rgba(233, 185, 73, 0.35);
 
   outline-offset: 4px;
 }
@@ -878,14 +878,14 @@ html[data-theme='light']
 
   border:
     1px solid
-    rgba(148, 163, 184, 0.2);
+    rgba(255, 255, 255, 0.2);
 
   border-radius: 999px;
 
   background:
-    rgba(2, 6, 23, 0.7);
+    rgba(6, 6, 8, 0.7);
 
-  color: #cbd5e1;
+  color: #c9c7c2;
 
   font-size: 0.63rem;
   font-weight: 680;
@@ -905,30 +905,30 @@ html[data-theme='light']
 
 .status-live {
   border-color:
-    rgba(34, 197, 94, 0.27);
+    rgba(108, 196, 138, 0.27);
 
-  color: #4ade80;
+  color: #8bd3a3;
 }
 
 .status-production {
   border-color:
-    rgba(56, 189, 248, 0.27);
+    rgba(233, 185, 73, 0.27);
 
-  color: #38bdf8;
+  color: #e9b949;
 }
 
 .status-academic {
   border-color:
-    rgba(245, 158, 11, 0.3);
+    rgba(233, 185, 73, 0.3);
 
-  color: #fbbf24;
+  color: #f3cd74;
 }
 
 .status-confidential {
   border-color:
-    rgba(168, 85, 247, 0.3);
+    rgba(201, 120, 79, 0.3);
 
-  color: #c084fc;
+  color: #d98e4a;
 }
 
 /* ========================================
@@ -1034,7 +1034,7 @@ html[data-theme='light']
     transform var(--transition-normal);
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .additional-card {
   background:
     linear-gradient(
@@ -1046,7 +1046,7 @@ html[dir='rtl']
 
 .additional-card:hover {
   border-color:
-    rgba(56, 189, 248, 0.3);
+    rgba(233, 185, 73, 0.3);
 
   background:
     var(--surface);
@@ -1173,7 +1173,7 @@ li::before {
   background: var(--primary);
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .additional-highlights
 li::before {
   right: 0;
@@ -1195,7 +1195,7 @@ li::before {
   bottom: -21px;
 
   color:
-    rgba(148, 163, 184, 0.04);
+    rgba(255, 255, 255, 0.04);
 
   font-size: 7.5rem;
   font-weight: 850;
@@ -1205,7 +1205,7 @@ li::before {
   pointer-events: none;
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .additional-decoration {
   right: auto;
   left: 18px;
@@ -1241,12 +1241,12 @@ html[dir='rtl']
 
   border:
     1px solid
-    rgba(56, 189, 248, 0.27);
+    rgba(233, 185, 73, 0.27);
 
   border-radius: 16px;
 
   background:
-    rgba(56, 189, 248, 0.08);
+    rgba(233, 185, 73, 0.08);
 
   color: var(--primary);
 
@@ -1486,4 +1486,161 @@ html[dir='rtl']
   .project-technologies span {
     transition: none;
   }
+}
+
+/* ========================================
+   Cursor spotlight
+
+   Painted from the pointer position that the
+   appSpotlight directive writes onto the card.
+======================================== */
+
+.featured-project,
+.additional-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.featured-project::after,
+.additional-card::after {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  border-radius: inherit;
+
+  background:
+    radial-gradient(
+      420px circle at
+      var(--pointer-x, 50%)
+      var(--pointer-y, 0%),
+      var(--spotlight),
+      transparent 60%
+    );
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition:
+    opacity var(--transition-normal);
+}
+
+.featured-project > *,
+.additional-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.featured-project:hover::after,
+.additional-card:hover::after {
+  opacity: 1;
+}
+
+/* ========================================
+   Tilt on the smaller project cards
+======================================== */
+
+.additional-card {
+  transform:
+    perspective(900px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translateY(var(--lift, 0px));
+
+  transition:
+    transform 0.4s
+    cubic-bezier(0.22, 0.68, 0.28, 1);
+}
+
+.additional-card:hover {
+  --lift: -5px;
+}
+
+/* ========================================
+   Featured card: a light travelling around
+   the border on hover.
+
+   Drawn as a 1px ring with the standard mask trick, so it sits
+   on the edge of the card instead of behind its background.
+======================================== */
+
+.featured-project::before {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+
+  padding: 1px;
+
+  border-radius: inherit;
+
+  background:
+    conic-gradient(
+      from var(--border-angle, 0deg),
+      transparent 0%,
+      var(--primary) 9%,
+      var(--primary-strong) 14%,
+      transparent 24%,
+      transparent 100%
+    );
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  transition: opacity 0.35s ease;
+}
+
+.featured-project:hover::before {
+  opacity: 0.9;
+
+  animation:
+    border-travel 3.4s linear infinite;
+}
+
+@keyframes border-travel {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .additional-card {
+    transform: none;
+  }
+
+  .featured-project:hover::before {
+    animation: none;
+  }
+}
+
+
+.project-technologies span {
+  gap: 6px;
+}
+
+.project-technologies app-tech-icon {
+  --tech-icon-size: 13px;
+  --tech-icon-opacity: 0.8;
+}
+
+.project-technologies
+span:hover
+app-tech-icon {
+  --tech-icon-opacity: 1;
 }

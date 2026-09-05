@@ -2,10 +2,65 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>DevPortfolio</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!--
+    SITE_URL — replace every occurrence below once the
+    production domain is live on Vercel.
+  -->
+  <link rel="canonical" href="https://my-portfolio-angular.vercel.app/">
+
+  <title>Omar Mohamed — Angular &amp; ASP.NET Core Developer</title>
+
+  <meta name="description"
+        content="Full-Stack developer building dashboards, e-commerce platforms, business systems and scalable REST APIs with Angular and ASP.NET Core. Available for selected freelance projects.">
+  <meta name="author" content="Omar Mohamed">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Omar Mohamed">
+  <meta property="og:title" content="Omar Mohamed — Angular &amp; ASP.NET Core Developer">
+  <meta property="og:description"
+        content="I turn business ideas into fast, reliable web products. Dashboards, e-commerce, business systems and REST APIs.">
+  <meta property="og:url" content="https://my-portfolio-angular.vercel.app/">
+  <meta property="og:image" content="https://my-portfolio-angular.vercel.app/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Omar Mohamed — Angular and ASP.NET Core developer">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_EG">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Omar Mohamed — Angular &amp; ASP.NET Core Developer">
+  <meta name="twitter:description"
+        content="I turn business ideas into fast, reliable web products. Dashboards, e-commerce, business systems and REST APIs.">
+  <meta name="twitter:image" content="https://my-portfolio-angular.vercel.app/assets/og-cover.png">
+
+  <!-- Icons -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/og-cover.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!--
+    Fonts. Preconnect first so the CSS request does not wait
+    on a fresh TLS handshake. The Arabic face only downloads
+    when Arabic glyphs are actually rendered.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+
+  <!--
+    Applied before first paint so the page never flashes the
+    wrong theme or the wrong reading direction.
+  -->
   <script>
   (() => {
     try {
@@ -14,15 +69,17 @@
           'omar-portfolio-theme'
         );
 
+      /*
+        Dark is the design; light is the alternative someone can
+        pick. The OS preference is deliberately not consulted, so
+        a first visit always lands on the intended look. Once a
+        visitor toggles, their choice is what persists.
+      */
       const theme =
         savedTheme === 'light' ||
         savedTheme === 'dark'
           ? savedTheme
-          : window.matchMedia(
-              '(prefers-color-scheme: light)'
-            ).matches
-            ? 'light'
-            : 'dark';
+          : 'dark';
 
       const savedLanguage =
         localStorage.getItem(
@@ -59,7 +116,39 @@
         'ltr';
     }
   })();
-</script>
+  </script>
+
+  <!-- Structured data: lets Google show this as a person, not just a page. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Omar Mohamed",
+    "url": "https://my-portfolio-angular.vercel.app/",
+    "image": "https://my-portfolio-angular.vercel.app/assets/og-cover.png",
+    "jobTitle": "Full-Stack Developer",
+    "email": "mailto:omarmuhammedd49@gmail.com",
+    "telephone": "+201029328465",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "EG"
+    },
+    "knowsAbout": [
+      "Angular",
+      "TypeScript",
+      "ASP.NET Core",
+      "C#",
+      "SQL Server",
+      "Entity Framework Core",
+      "REST APIs",
+      "Web Performance"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/omar-muhamed-552ba5325/",
+      "https://github.com/Omarmuhamed2"
+    ]
+  }
+  </script>
 </head>
 <body>
   <app-root></app-root>

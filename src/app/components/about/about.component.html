@@ -1,12 +1,12 @@
 <section
   id="about"
   class="about-section reveal"
->
+  >
   <!-- Section heading -->
 
   <div class="section-heading">
     <div class="heading-index">
-      <span>01</span>
+      <span>02</span>
 
       <span class="heading-line"></span>
     </div>
@@ -14,33 +14,33 @@
     <div class="heading-content">
       <span class="section-kicker">
         {{
-          languageService.t(
-            'about.kicker'
-          )
+        languageService.t(
+        'about.kicker'
+        )
         }}
       </span>
 
       <h2 class="section-title">
         {{
-          languageService.t(
-            'about.titleStart'
-          )
+        languageService.t(
+        'about.titleStart'
+        )
         }}
 
         <span>
           {{
-            languageService.t(
-              'about.titleAccent'
-            )
+          languageService.t(
+          'about.titleAccent'
+          )
           }}
         </span>
       </h2>
 
       <p class="section-description">
         {{
-          languageService.t(
-            'about.description'
-          )
+        languageService.t(
+        'about.description'
+        )
         }}
       </p>
     </div>
@@ -55,15 +55,15 @@
       <div
         class="story-decoration"
         aria-hidden="true"
-      >
+        >
         &lt;/&gt;
       </div>
 
       <p class="about-intro">
         {{
-          languageService.t(
-            'about.introStart'
-          )
+        languageService.t(
+        'about.introStart'
+        )
         }}
 
         <strong>
@@ -71,25 +71,25 @@
         </strong>
 
         {{
-          languageService.t(
-            'about.introRole'
-          )
+        languageService.t(
+        'about.introRole'
+        )
         }}
       </p>
 
       <p class="about-paragraph">
         {{
-          languageService.t(
-            'about.paragraphOne'
-          )
+        languageService.t(
+        'about.paragraphOne'
+        )
         }}
       </p>
 
       <p class="about-paragraph">
         {{
-          languageService.t(
-            'about.paragraphTwo'
-          )
+        languageService.t(
+        'about.paragraphTwo'
+        )
         }}
       </p>
 
@@ -100,12 +100,12 @@
           (click)="
             scrollToProjects($event)
           "
-        >
+          >
           <span>
             {{
-              languageService.t(
-                'about.explore'
-              )
+            languageService.t(
+            'about.explore'
+            )
             }}
           </span>
 
@@ -114,13 +114,13 @@
             fill="none"
             stroke="currentColor"
             aria-hidden="true"
-          >
+            >
             <path
               d="M5 12h14M13 6l6 6-6 6"
               stroke-width="1.8"
               stroke-linecap="round"
               stroke-linejoin="round"
-            />
+              />
           </svg>
         </a>
 
@@ -129,14 +129,14 @@
           target="_blank"
           rel="noopener noreferrer"
           class="about-button secondary-button"
-        >
+          >
           <span class="button-dot"></span>
 
           <span>
             {{
-              languageService.t(
-                'about.discuss'
-              )
+            languageService.t(
+            'about.discuss'
+            )
             }}
           </span>
         </a>
@@ -150,9 +150,9 @@
         <div>
           <span class="snapshot-label">
             {{
-              languageService.t(
-                'about.snapshotLabel'
-              )
+            languageService.t(
+            'about.snapshotLabel'
+            )
             }}
           </span>
 
@@ -165,37 +165,33 @@
       </div>
 
       <div class="snapshot-statistics">
-        <div
-          class="statistic-item"
-          *ngFor="
-            let statistic of statistics;
-            let i = index
-          "
-        >
-          <span class="statistic-number">
-            {{
+        @for (statistic of statistics; track statistic; let i = $index) {
+          <div
+            class="statistic-item"
+            >
+            <span class="statistic-number">
+              {{
               (i + 1)
-                .toString()
-                .padStart(2, '0')
-            }}
-          </span>
-
-          <strong>
-            {{
+              .toString()
+              .padStart(2, '0')
+              }}
+            </span>
+            <strong appCountUp>
+              {{
               languageService.t(
-                statistic.valueKey
+              statistic.valueKey
               )
-            }}
-          </strong>
-
-          <p>
-            {{
+              }}
+            </strong>
+            <p>
+              {{
               languageService.t(
-                statistic.labelKey
+              statistic.labelKey
               )
-            }}
-          </p>
-        </div>
+              }}
+            </p>
+          </div>
+        }
       </div>
 
       <div class="snapshot-status">
@@ -203,9 +199,9 @@
 
         <span>
           {{
-            languageService.t(
-              'about.status'
-            )
+          languageService.t(
+          'about.status'
+          )
           }}
         </span>
       </div>
@@ -218,9 +214,9 @@
     <div class="technology-heading">
       <span>
         {{
-          languageService.t(
-            'about.stackLabel'
-          )
+        languageService.t(
+        'about.stackLabel'
+        )
         }}
       </span>
 
@@ -229,19 +225,27 @@
       </span>
     </div>
 
-    <div class="technology-list">
-      <span
-        class="technology-item"
-        *ngFor="
-          let technology of technologies;
-          let i = index
-        "
-        [style.--technology-index]="i"
-      >
-        <span class="technology-dot"></span>
+    <div class="technology-marquee">
+      <div class="technology-track">
+        @for (technology of marqueeTechnologies; track $index) {
+          <span
+            class="technology-item"
+            [attr.aria-hidden]="
+              $index >= technologies.length
+                ? 'true'
+                : null
+            "
+            >
+            <app-tech-icon
+              [name]="technology"
+            />
 
-        {{ technology }}
-      </span>
+            <span class="technology-dot"></span>
+
+            {{ technology }}
+          </span>
+        }
+      </div>
     </div>
   </div>
 
@@ -251,9 +255,9 @@
     <div class="capabilities-heading">
       <span>
         {{
-          languageService.t(
-            'about.capabilitiesLabel'
-          )
+        languageService.t(
+        'about.capabilitiesLabel'
+        )
         }}
       </span>
 
@@ -261,156 +265,143 @@
     </div>
 
     <div class="capabilities-list">
-      <article
-        class="capability-item"
-        *ngFor="
-          let capability of capabilities;
-          let i = index
-        "
-        [style.--capability-index]="i"
-      >
-        <div class="capability-number">
-          {{ capability.number }}
-        </div>
-
-        <div
-          class="capability-icon"
-          aria-hidden="true"
-        >
-          <!-- Development icon -->
-
-          <svg
-            *ngIf="
+      @for (capability of capabilities; track capability; let i = $index) {
+        <article
+          class="capability-item"
+          [style.--capability-index]="i"
+          >
+          <div class="capability-number">
+            {{ capability.number }}
+          </div>
+          <div
+            class="capability-icon"
+            aria-hidden="true"
+            >
+            <!-- Development icon -->
+            @if (
               capability.icon ===
               'development'
-            "
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-          >
-            <path
-              d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-
-          <!-- Business icon -->
-
-          <svg
-            *ngIf="
+              ) {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                >
+                <path
+                  d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  />
+              </svg>
+            }
+            <!-- Business icon -->
+            @if (
               capability.icon ===
               'business'
-            "
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-          >
-            <path
-              d="M4 20V10M10 20V4M16 20v-7M22 20H2"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-
-          <!-- Architecture icon -->
-
-          <svg
-            *ngIf="
+              ) {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                >
+                <path
+                  d="M4 20V10M10 20V4M16 20v-7M22 20H2"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  />
+              </svg>
+            }
+            <!-- Architecture icon -->
+            @if (
               capability.icon ===
               'architecture'
-            "
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-          >
-            <rect
-              x="3"
-              y="3"
-              width="7"
-              height="7"
-              rx="2"
-              stroke-width="1.7"
-            />
-
-            <rect
-              x="14"
-              y="3"
-              width="7"
-              height="7"
-              rx="2"
-              stroke-width="1.7"
-            />
-
-            <rect
-              x="8.5"
-              y="14"
-              width="7"
-              height="7"
-              rx="2"
-              stroke-width="1.7"
-            />
-
-            <path
-              d="M6.5 10v2h11v-2M12 12v2"
-              stroke-width="1.7"
-              stroke-linecap="round"
-            />
-          </svg>
-
-          <!-- Production icon -->
-
-          <svg
-            *ngIf="
+              ) {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                >
+                <rect
+                  x="3"
+                  y="3"
+                  width="7"
+                  height="7"
+                  rx="2"
+                  stroke-width="1.7"
+                  />
+                <rect
+                  x="14"
+                  y="3"
+                  width="7"
+                  height="7"
+                  rx="2"
+                  stroke-width="1.7"
+                  />
+                <rect
+                  x="8.5"
+                  y="14"
+                  width="7"
+                  height="7"
+                  rx="2"
+                  stroke-width="1.7"
+                  />
+                <path
+                  d="M6.5 10v2h11v-2M12 12v2"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  />
+              </svg>
+            }
+            <!-- Production icon -->
+            @if (
               capability.icon ===
               'production'
-            "
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-          >
-            <path
-              d="M12 3 4 7v5c0 4.7 3.1 7.9 8 9 4.9-1.1 8-4.3 8-9V7l-8-4Z"
-              stroke-width="1.7"
-              stroke-linejoin="round"
-            />
-
-            <path
-              d="m8.5 12 2.2 2.2 4.8-5"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </div>
-
-        <div class="capability-content">
-          <h3>
-            {{
+              ) {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                >
+                <path
+                  d="M12 3 4 7v5c0 4.7 3.1 7.9 8 9 4.9-1.1 8-4.3 8-9V7l-8-4Z"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                  />
+                <path
+                  d="m8.5 12 2.2 2.2 4.8-5"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  />
+              </svg>
+            }
+          </div>
+          <div class="capability-content">
+            <h3>
+              {{
               languageService.t(
-                capability.titleKey
+              capability.titleKey
               )
-            }}
-          </h3>
-
-          <p>
-            {{
+              }}
+            </h3>
+            <p>
+              {{
               languageService.t(
-                capability.descriptionKey
+              capability.descriptionKey
               )
-            }}
-          </p>
-        </div>
-
-        <span
-          class="capability-arrow"
-          aria-hidden="true"
-        >
-          ↗
-        </span>
-      </article>
+              }}
+            </p>
+          </div>
+          <span
+            class="capability-arrow"
+            aria-hidden="true"
+            >
+            ↗
+          </span>
+        </article>
+      }
     </div>
   </div>
 </section>

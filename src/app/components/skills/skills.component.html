@@ -1,12 +1,12 @@
 <section
   id="skills"
   class="skills-section reveal"
->
+  >
   <!-- Heading -->
 
   <div class="section-heading">
     <div class="heading-index">
-      <span>02</span>
+      <span>03</span>
 
       <span class="heading-line"></span>
     </div>
@@ -14,33 +14,33 @@
     <div class="heading-content">
       <span class="section-kicker">
         {{
-          languageService.t(
-            'skills.kicker'
-          )
+        languageService.t(
+        'skills.kicker'
+        )
         }}
       </span>
 
       <h2 class="section-title">
         {{
-          languageService.t(
-            'skills.titleStart'
-          )
+        languageService.t(
+        'skills.titleStart'
+        )
         }}
 
         <span>
           {{
-            languageService.t(
-              'skills.titleAccent'
-            )
+          languageService.t(
+          'skills.titleAccent'
+          )
           }}
         </span>
       </h2>
 
       <p class="section-description">
         {{
-          languageService.t(
-            'skills.description'
-          )
+        languageService.t(
+        'skills.description'
+        )
         }}
       </p>
     </div>
@@ -55,63 +55,58 @@
       <div class="navigation-heading">
         <span>
           {{
-            languageService.t(
-              'skills.categoriesLabel'
-            )
+          languageService.t(
+          'skills.categoriesLabel'
+          )
           }}
         </span>
 
         <span>
           {{
-            skillCategories.length
-              .toString()
-              .padStart(2, '0')
+          skillCategories.length
+          .toString()
+          .padStart(2, '0')
           }}
         </span>
       </div>
 
-      <button
-        type="button"
-        class="category-button"
-        *ngFor="
-          let category of skillCategories;
-          let i = index
-        "
+      @for (category of skillCategories; track category; let i = $index) {
+        <button
+          type="button"
+          class="category-button"
         [class.active]="
-          selectedCategoryIndex === i
+          selectedCategoryIndex() === i
         "
         [attr.aria-pressed]="
-          selectedCategoryIndex === i
+          selectedCategoryIndex() === i
         "
-        (click)="selectCategory(i)"
-      >
-        <span class="category-number">
-          {{
-            (i + 1)
-              .toString()
-              .padStart(2, '0')
-          }}
-        </span>
-
-        <span class="category-information">
-          <strong>
+          (click)="selectCategory(i)"
+          >
+          <span class="category-number">
             {{
-              languageService.t(
-                category.titleKey
-              )
+            (i + 1)
+            .toString()
+            .padStart(2, '0')
             }}
-          </strong>
-
-          <small>
-            {{ category.skills.length }}
-            technologies
-          </small>
-        </span>
-
-        <span class="category-short-name">
-          {{ category.shortName }}
-        </span>
-      </button>
+          </span>
+          <span class="category-information">
+            <strong>
+              {{
+              languageService.t(
+              category.titleKey
+              )
+              }}
+            </strong>
+            <small>
+              {{ category.skills.length }}
+              technologies
+            </small>
+          </span>
+          <span class="category-short-name">
+            {{ category.shortName }}
+          </span>
+        </button>
+      }
     </aside>
 
     <!-- Selected category -->
@@ -119,47 +114,47 @@
     <article
       class="skill-details"
       [attr.data-category]="
-        selectedCategory.shortName
+        selectedCategory().shortName
       "
-    >
+      >
       <div
         class="details-background"
         aria-hidden="true"
-      >
+        >
         {{
-          selectedCategory.shortName
+        selectedCategory().shortName
         }}
       </div>
 
       <div class="details-header">
         <div class="details-icon">
           {{
-            selectedCategory.shortName
+          selectedCategory().shortName
           }}
         </div>
 
         <div class="details-heading">
           <span class="selected-label">
             {{
-              languageService.t(
-                'skills.selectedLabel'
-              )
+            languageService.t(
+            'skills.selectedLabel'
+            )
             }}
           </span>
 
           <h3>
             {{
-              languageService.t(
-                selectedCategory.titleKey
-              )
+            languageService.t(
+            selectedCategory().titleKey
+            )
             }}
           </h3>
 
           <p>
             {{
-              languageService.t(
-                selectedCategory.descriptionKey
-              )
+            languageService.t(
+            selectedCategory().descriptionKey
+            )
             }}
           </p>
         </div>
@@ -168,41 +163,42 @@
       <div class="details-divider"></div>
 
       <ul class="skills-list">
-        <li
-          class="skill-item"
-          *ngFor="
-            let skill of selectedCategory.skills;
-            let i = index;
-            trackBy: trackBySkillName
-          "
-          [class.core-skill]="skill.core"
-          [style.--skill-index]="i"
-        >
-          <span class="skill-index">
-            {{
+        @for (skill of selectedCategory().skills; track trackBySkillName(i, skill); let i = $index) {
+          <li
+            class="skill-item"
+            [class.core-skill]="skill.core"
+            [style.--skill-index]="i"
+            >
+            <span class="skill-index">
+              {{
               (i + 1)
-                .toString()
-                .padStart(2, '0')
-            }}
-          </span>
+              .toString()
+              .padStart(2, '0')
+              }}
+            </span>
+            <span class="skill-mark">
+              <app-tech-icon
+                [name]="skill.name"
+              />
+            </span>
 
-          <span class="skill-name">
-            {{ skill.name }}
-          </span>
-
-          <span
-            *ngIf="skill.core"
-            class="core-label"
-          >
-            <span class="core-dot"></span>
-
-            {{
-              languageService.t(
+            <span class="skill-name">
+              {{ skill.name }}
+            </span>
+            @if (skill.core) {
+              <span
+                class="core-label"
+                >
+                <span class="core-dot"></span>
+                {{
+                languageService.t(
                 'skills.coreLabel'
-              )
-            }}
-          </span>
-        </li>
+                )
+                }}
+              </span>
+            }
+          </li>
+        }
       </ul>
 
       <div class="skill-usage">
@@ -212,30 +208,30 @@
             fill="none"
             stroke="currentColor"
             aria-hidden="true"
-          >
+            >
             <path
               d="M4 19V8M4 8l4-4M4 8h8a8 8 0 0 1 8 8v3"
               stroke-width="1.7"
               stroke-linecap="round"
               stroke-linejoin="round"
-            />
+              />
           </svg>
         </div>
 
         <div>
           <span>
             {{
-              languageService.t(
-                'skills.usageLabel'
-              )
+            languageService.t(
+            'skills.usageLabel'
+            )
             }}
           </span>
 
           <p>
             {{
-              languageService.t(
-                selectedCategory.usageKey
-              )
+            languageService.t(
+            selectedCategory().usageKey
+            )
             }}
           </p>
         </div>
@@ -249,9 +245,9 @@
     <div class="workflow-heading">
       <span>
         {{
-          languageService.t(
-            'skills.workflowLabel'
-          )
+        languageService.t(
+        'skills.workflowLabel'
+        )
         }}
       </span>
 
@@ -259,36 +255,33 @@
     </div>
 
     <div class="workflow-list">
-      <div
-        class="workflow-item"
-        *ngFor="
-          let step of workflowSteps;
-          let i = index
-        "
-      >
-        <span class="workflow-number">
-          {{ step.number }}
-        </span>
-
-        <strong>
-          {{
+      @for (step of workflowSteps; track step; let i = $index) {
+        <div
+          class="workflow-item"
+          >
+          <span class="workflow-number">
+            {{ step.number }}
+          </span>
+          <strong>
+            {{
             languageService.t(
-              step.labelKey
+            step.labelKey
             )
-          }}
-        </strong>
-
-        <span
-          *ngIf="
+            }}
+          </strong>
+          @if (
             i <
             workflowSteps.length - 1
-          "
-          class="workflow-arrow"
-          aria-hidden="true"
-        >
-          →
-        </span>
-      </div>
+            ) {
+            <span
+              class="workflow-arrow"
+              aria-hidden="true"
+              >
+              →
+            </span>
+          }
+        </div>
+      }
     </div>
   </div>
 
@@ -298,54 +291,54 @@
     <div
       class="skills-note-icon"
       aria-hidden="true"
-    >
+      >
       <svg
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-      >
+        >
         <path
           d="M12 3a9 9 0 1 0 9 9"
           stroke-width="1.7"
           stroke-linecap="round"
-        />
+          />
 
         <path
           d="M12 7v5l3 2"
           stroke-width="1.7"
           stroke-linecap="round"
           stroke-linejoin="round"
-        />
+          />
 
         <path
           d="M17 3h4v4"
           stroke-width="1.7"
           stroke-linecap="round"
           stroke-linejoin="round"
-        />
+          />
 
         <path
           d="m21 3-5 5"
           stroke-width="1.7"
           stroke-linecap="round"
-        />
+          />
       </svg>
     </div>
 
     <div>
       <strong>
         {{
-          languageService.t(
-            'skills.noteTitle'
-          )
+        languageService.t(
+        'skills.noteTitle'
+        )
         }}
       </strong>
 
       <p>
         {{
-          languageService.t(
-            'skills.noteDescription'
-          )
+        languageService.t(
+        'skills.noteDescription'
+        )
         }}
       </p>
     </div>
@@ -353,7 +346,7 @@
     <span
       class="skills-note-decoration"
       aria-hidden="true"
-    >
+      >
       ++
     </span>
   </div>

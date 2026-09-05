@@ -1,13 +1,16 @@
 import {
   AfterViewInit,
+  ChangeDetectionStrategy,
   Component,
   HostListener,
-  OnDestroy
+  OnDestroy,
+  inject,
+  signal
 } from '@angular/core';
 
 import {
-  CommonModule
-} from '@angular/common';
+  MagneticDirective
+} from '../../core/directives/magnetic.directive';
 
 import {
   ThemeService
@@ -23,18 +26,29 @@ interface NavItem {
 }
 
 @Component({
-  selector: 'app-navbar',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './navbar.component.html',
-  styleUrls: ['./navbar.component.scss']
+    selector: 'app-navbar',
+    imports: [MagneticDirective],
+    templateUrl: './navbar.component.html',
+    styleUrls: ['./navbar.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NavbarComponent
   implements AfterViewInit, OnDestroy {
 
-  isMenuOpen = false;
-  isScrolled = false;
-  activeSection = 'hero';
+  readonly themeService =
+    inject(ThemeService);
+
+  readonly languageService =
+    inject(LanguageService);
+
+  /*
+    Signals, not plain fields: the app runs
+    zoneless, so only signal writes (or real
+    template events) repaint the navbar.
+  */
+  readonly isMenuOpen = signal(false);
+  readonly isScrolled = signal(false);
+  readonly activeSection = signal('hero');
 
   readonly navItems: NavItem[] = [
     {
@@ -42,12 +56,12 @@ export class NavbarComponent
       labelKey: 'nav.home'
     },
     {
-      id: 'about',
-      labelKey: 'nav.about'
+      id: 'services',
+      labelKey: 'nav.services'
     },
     {
-      id: 'skills',
-      labelKey: 'nav.skills'
+      id: 'about',
+      labelKey: 'nav.about'
     },
     {
       id: 'projects',
@@ -59,37 +73,57 @@ export class NavbarComponent
     }
   ];
 
-  private sectionObserver?: IntersectionObserver;
-
-  constructor(
-    readonly themeService: ThemeService,
-    readonly languageService: LanguageService
-  ) {}
+  private scrollFrame = 0;
 
   ngAfterViewInit(): void {
-    this.updateScrollState();
-    this.observeSections();
+    this.syncWithScroll();
   }
 
   toggleMenu(): void {
-    this.isMenuOpen = !this.isMenuOpen;
+    const open = !this.isMenuOpen();
+
+    this.isMenuOpen.set(open);
 
     document.body.classList.toggle(
       'menu-open',
-      this.isMenuOpen
+      open
     );
   }
 
   closeMenu(): void {
-    this.isMenuOpen = false;
+    this.isMenuOpen.set(false);
 
     document.body.classList.remove(
       'menu-open'
     );
   }
 
-  toggleTheme(): void {
-    this.themeService.toggleTheme();
+  toggleTheme(event: MouseEvent): void {
+    /*
+      Pass the click point so the theme change can be revealed as a
+      circle expanding from the button rather than a hard swap.
+      A keyboard activation reports 0,0 — fall back to the button's
+      own centre in that case.
+    */
+    const target =
+      event.currentTarget as HTMLElement | null;
+
+    let origin =
+      event.clientX || event.clientY
+        ? { x: event.clientX, y: event.clientY }
+        : undefined;
+
+    if (!origin && target) {
+      const box =
+        target.getBoundingClientRect();
+
+      origin = {
+        x: box.left + box.width / 2,
+        y: box.top + box.height / 2
+      };
+    }
+
+    this.themeService.toggleTheme(origin);
   }
 
   toggleLanguage(): void {
@@ -109,7 +143,7 @@ export class NavbarComponent
       return;
     }
 
-    this.activeSection = sectionId;
+    this.activeSection.set(sectionId);
     this.closeMenu();
 
     section.scrollIntoView({
@@ -118,68 +152,9 @@ export class NavbarComponent
     });
   }
 
-  private observeSections(): void {
-    if (!('IntersectionObserver' in window)) {
-      return;
-    }
-
-    const sections = this.navItems
-      .map(item =>
-        document.getElementById(item.id)
-      )
-      .filter(
-        (
-          section
-        ): section is HTMLElement =>
-          section instanceof HTMLElement
-      );
-
-    if (!sections.length) {
-      return;
-    }
-
-    this.sectionObserver =
-      new IntersectionObserver(
-        entries => {
-          const visibleSections = entries
-            .filter(entry =>
-              entry.isIntersecting
-            )
-            .sort(
-              (first, second) =>
-                second.intersectionRatio -
-                first.intersectionRatio
-            );
-
-          const activeEntry =
-            visibleSections[0];
-
-          if (activeEntry) {
-            this.activeSection =
-              activeEntry.target.id;
-          }
-        },
-        {
-          root: null,
-          rootMargin:
-            '-105px 0px -58% 0px',
-
-          threshold: [
-            0.12,
-            0.3,
-            0.55
-          ]
-        }
-      );
-
-    sections.forEach(section => {
-      this.sectionObserver?.observe(section);
-    });
-  }
-
   @HostListener('window:scroll')
   onWindowScroll(): void {
-    this.updateScrollState();
+    this.requestScrollSync();
   }
 
   @HostListener('window:resize')
@@ -187,6 +162,8 @@ export class NavbarComponent
     if (window.innerWidth > 900) {
       this.closeMenu();
     }
+
+    this.requestScrollSync();
   }
 
   @HostListener('document:keydown.escape')
@@ -194,13 +171,80 @@ export class NavbarComponent
     this.closeMenu();
   }
 
-  private updateScrollState(): void {
-    this.isScrolled =
-      window.scrollY > 24;
+  /*
+    Scroll driven instead of an
+    IntersectionObserver: the sections below the
+    hero are rendered by @defer, so they do not
+    exist yet when the navbar boots. Looking them
+    up on scroll keeps the highlight correct
+    whenever they eventually appear.
+  */
+  private requestScrollSync(): void {
+    if (this.scrollFrame) {
+      return;
+    }
+
+    this.scrollFrame =
+      requestAnimationFrame(() => {
+        this.scrollFrame = 0;
+        this.syncWithScroll();
+      });
+  }
+
+  private syncWithScroll(): void {
+    this.isScrolled.set(
+      window.scrollY > 24
+    );
+
+    const activationLine = 140;
+
+    let active = this.navItems[0].id;
+
+    for (const item of this.navItems) {
+      const section =
+        document.getElementById(item.id);
+
+      if (!section) {
+        continue;
+      }
+
+      if (
+        section.getBoundingClientRect()
+          .top <= activationLine
+      ) {
+        active = item.id;
+      }
+    }
+
+    const atPageBottom =
+      window.innerHeight +
+        window.scrollY >=
+      document.documentElement
+        .scrollHeight - 4;
+
+    if (atPageBottom) {
+      const lastRendered = [
+        ...this.navItems
+      ]
+        .reverse()
+        .find(item =>
+          document.getElementById(item.id)
+        );
+
+      if (lastRendered) {
+        active = lastRendered.id;
+      }
+    }
+
+    this.activeSection.set(active);
   }
 
   ngOnDestroy(): void {
-    this.sectionObserver?.disconnect();
+    if (this.scrollFrame) {
+      cancelAnimationFrame(
+        this.scrollFrame
+      );
+    }
 
     document.body.classList.remove(
       'menu-open'

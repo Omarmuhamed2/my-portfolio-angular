@@ -1,10 +1,11 @@
 import {
-  Component
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject
 } from '@angular/core';
 
-import {
-  CommonModule
-} from '@angular/common';
+
 
 import {
   LanguageService,
@@ -42,11 +43,11 @@ interface EducationUiText {
 }
 
 @Component({
-  selector: 'app-education',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './education.component.html',
-  styleUrls: ['./education.component.scss']
+    selector: 'app-education',
+    imports: [],
+    templateUrl: './education.component.html',
+    styleUrls: ['./education.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class EducationComponent {
   /*
@@ -101,21 +102,19 @@ export class EducationComponent {
     ]
   };
 
-  constructor(
-    readonly languageService:
-      LanguageService
-  ) {}
+  readonly languageService =
+    inject(LanguageService);
 
-  get currentLanguage():
-    PortfolioLanguage {
-    return this.languageService
-      .currentLanguage();
-  }
+  readonly currentLanguage =
+    computed<PortfolioLanguage>(() =>
+      this.languageService
+        .currentLanguage()
+    );
 
-  get uiText():
-    EducationUiText {
+  readonly uiText =
+    computed<EducationUiText>(() => {
     if (
-      this.currentLanguage === 'ar'
+      this.currentLanguage() === 'ar'
     ) {
       return {
         kicker: 'التعليم',
@@ -185,13 +184,13 @@ export class EducationComponent {
       honor:
         'Bachelor’s Degree'
     };
-  }
+  });
 
   text(
     value: LocalizedText
   ): string {
     return value[
-      this.currentLanguage
+      this.currentLanguage()
     ];
   }
 }

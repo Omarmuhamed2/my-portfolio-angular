@@ -1,0 +1,14 @@
+{
+  "name": "Omar Mohamed — Full-Stack Developer",
+  "short_name": "Omar Mohamed",
+  "description": "Angular & ASP.NET Core developer building dashboards, e-commerce platforms and REST APIs.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0b",
+  "theme_color": "#0a0a0b",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

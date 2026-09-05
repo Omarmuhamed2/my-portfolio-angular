@@ -1,12 +1,12 @@
 import {
-  DOCUMENT,
   isPlatformBrowser
 } from '@angular/common';
 
 import {
-  Inject,
+  DOCUMENT,
   Injectable,
   PLATFORM_ID,
+  inject,
   signal
 } from '@angular/core';
 
@@ -17,27 +17,84 @@ export type ThemeMode = 'light' | 'dark';
 })
 export class ThemeService {
   private readonly storageKey = 'omar-portfolio-theme';
-  private readonly isBrowser: boolean;
+
+  private readonly document =
+    inject(DOCUMENT);
+
+  private readonly isBrowser =
+    isPlatformBrowser(inject(PLATFORM_ID));
 
   readonly theme = signal<ThemeMode>('dark');
 
-  constructor(
-    @Inject(DOCUMENT) private readonly document: Document,
-    @Inject(PLATFORM_ID) platformId: object
-  ) {
-    this.isBrowser = isPlatformBrowser(platformId);
+  constructor() {
     this.initializeTheme();
   }
 
-  toggleTheme(): void {
+  /**
+   * `origin` is where the click happened. When the browser supports
+   * view transitions the new theme is revealed as a circle growing
+   * out of that point instead of snapping over the whole page.
+   */
+  toggleTheme(
+    origin?: { x: number; y: number }
+  ): void {
     const newTheme: ThemeMode =
       this.theme() === 'dark' ? 'light' : 'dark';
 
-    this.setTheme(newTheme);
+    if (
+      !this.isBrowser ||
+      typeof this.document.startViewTransition !==
+        'function' ||
+      this.prefersReducedMotion()
+    ) {
+      this.setTheme(newTheme);
+
+      return;
+    }
+
+    const transition =
+      this.document.startViewTransition(
+        () => this.setTheme(newTheme)
+      );
+
+    if (!origin) {
+      return;
+    }
+
+    void transition.ready.then(() => {
+      const { x, y } = origin;
+
+      /* Reach the farthest corner so nothing is left uncovered. */
+      const radius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      this.document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${radius}px at ${x}px ${y}px)`
+          ]
+        },
+        {
+          duration: 520,
+          easing: 'cubic-bezier(0.22, 0.68, 0.28, 1)',
+          pseudoElement:
+            '::view-transition-new(root)'
+        }
+      );
+    });
   }
 
   setTheme(theme: ThemeMode): void {
     this.applyTheme(theme, true);
+  }
+
+  private prefersReducedMotion(): boolean {
+    return window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
   }
 
   private initializeTheme(): void {
@@ -49,19 +106,17 @@ export class ThemeService {
           this.storageKey
         );
 
+        /*
+          Matches the pre-paint script in index.html: no OS
+          preference lookup, so a first visit is always dark. If
+          these two ever disagree the page flashes one theme and
+          then swaps to the other.
+        */
         if (
           savedTheme === 'light' ||
           savedTheme === 'dark'
         ) {
           initialTheme = savedTheme;
-        } else {
-          const prefersLight = window.matchMedia(
-            '(prefers-color-scheme: light)'
-          ).matches;
-
-          initialTheme = prefersLight
-            ? 'light'
-            : 'dark';
         }
       } catch {
         initialTheme = 'dark';

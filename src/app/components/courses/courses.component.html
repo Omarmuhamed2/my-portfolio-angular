@@ -1,7 +1,7 @@
 <section
   id="courses"
   class="courses-section reveal"
->
+  >
   <div class="section-heading">
     <div class="heading-index">
       <span>06</span>
@@ -11,19 +11,19 @@
 
     <div class="heading-content">
       <span class="section-kicker">
-        {{ uiText.kicker }}
+        {{ uiText().kicker }}
       </span>
 
       <h2 class="section-title">
-        {{ uiText.titleStart }}
+        {{ uiText().titleStart }}
 
         <span>
-          {{ uiText.titleAccent }}
+          {{ uiText().titleAccent }}
         </span>
       </h2>
 
       <p class="section-description">
-        {{ uiText.description }}
+        {{ uiText().description }}
       </p>
     </div>
   </div>
@@ -31,7 +31,7 @@
   <div class="courses-layout">
     <aside class="courses-summary">
       <span class="summary-label">
-        {{ uiText.coursesLabel }}
+        {{ uiText().coursesLabel }}
       </span>
 
       <strong>
@@ -40,9 +40,9 @@
 
       <p>
         {{
-          currentLanguage === 'ar'
-            ? 'مسارات تدريب وتعلم عملي'
-            : 'Training and practical learning paths'
+        currentLanguage() === 'ar'
+        ? 'مسارات تدريب وتعلم عملي'
+        : 'Training and practical learning paths'
         }}
       </p>
 
@@ -54,181 +54,169 @@
     </aside>
 
     <div class="courses-list">
-      <article
-        class="course-item"
-        *ngFor="
-          let course of courses;
-          let i = index;
-          trackBy: trackByCourseId
-        "
+      @for (course of courses; track trackByCourseId(i, course); let i = $index) {
+        <article
+          class="course-item"
         [class.featured-course]="
           course.featured
         "
-        [style.--course-index]="i"
-      >
-        <div class="course-number">
-          {{
+          [style.--course-index]="i"
+          >
+          <div class="course-number">
+            {{
             (i + 1)
-              .toString()
-              .padStart(2, '0')
-          }}
-        </div>
-
-        <div class="course-main">
-          <div class="course-top">
-            <div class="course-icon">
-              <svg
-                *ngIf="
+            .toString()
+            .padStart(2, '0')
+            }}
+          </div>
+          <div class="course-main">
+            <div class="course-top">
+              <div class="course-icon">
+                @if (
                   course.type ===
                   'certificate'
-                "
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  d="M7 3h10v8a5 5 0 0 1-10 0V3Z"
-                  stroke-width="1.7"
-                  stroke-linejoin="round"
-                />
-
-                <path
-                  d="M9 16v5l3-2 3 2v-5"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-
-                <path
-                  d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                />
-              </svg>
-
-              <svg
-                *ngIf="
+                  ) {
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    aria-hidden="true"
+                    >
+                    <path
+                      d="M7 3h10v8a5 5 0 0 1-10 0V3Z"
+                      stroke-width="1.7"
+                      stroke-linejoin="round"
+                      />
+                    <path
+                      d="M9 16v5l3-2 3 2v-5"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      />
+                    <path
+                      d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      />
+                  </svg>
+                }
+                @if (
                   course.type ===
                   'self-learning'
-                "
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"
-                  stroke-width="1.7"
-                  stroke-linejoin="round"
-                />
-
-                <path
-                  d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5v-16Z"
-                  stroke-width="1.7"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </div>
-
-            <div class="course-heading">
-              <span class="course-type">
-                {{
+                  ) {
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    aria-hidden="true"
+                    >
+                    <path
+                      d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"
+                      stroke-width="1.7"
+                      stroke-linejoin="round"
+                      />
+                    <path
+                      d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5v-16Z"
+                      stroke-width="1.7"
+                      stroke-linejoin="round"
+                      />
+                  </svg>
+                }
+              </div>
+              <div class="course-heading">
+                <span class="course-type">
+                  {{
                   getTypeLabel(
-                    course.type
+                  course.type
                   )
-                }}
-              </span>
-
-              <h3>
-                {{ text(course.title) }}
-              </h3>
-
-              <p class="course-organization">
-                {{
+                  }}
+                </span>
+                <h3>
+                  {{ text(course.title) }}
+                </h3>
+                <p class="course-organization">
+                  {{
                   text(
-                    course.organization
+                  course.organization
                   )
-                }}
-              </p>
+                  }}
+                </p>
+              </div>
+              <span class="course-date">
+                {{ text(course.date) }}
+              </span>
             </div>
-
-            <span class="course-date">
-              {{ text(course.date) }}
-            </span>
-          </div>
-
-          <p class="course-description">
-            {{
+            <p class="course-description">
+              {{
               text(
-                course.description
+              course.description
               )
-            }}
-          </p>
+              }}
+            </p>
+            <div class="course-skills">
+              @for (skill of course.skills; track $index) {
+                <span>
+                  <app-tech-icon
+                    [name]="skill"
+                  />
 
-          <div class="course-skills">
-            <span
-              *ngFor="
-                let skill of
-                  course.skills
-              "
-            >
-              {{ skill }}
-            </span>
-          </div>
-
-          <div
-            class="course-footer"
-            *ngIf="
+                  {{ skill }}
+                </span>
+              }
+            </div>
+            @if (
               course.certificateUrl ||
               course.type ===
-                'self-learning'
-            "
-          >
-            <a
-              *ngIf="
-                course.certificateUrl
-              "
+              'self-learning'
+              ) {
+              <div
+                class="course-footer"
+                >
+                @if (
+                  course.certificateUrl
+                  ) {
+                  <a
               [href]="
                 course.certificateUrl
               "
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {{ uiText.viewCertificate }}
-
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  d="M7 17 17 7M8 7h9v9"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </a>
-
-            <span
-              class="learning-status"
-              *ngIf="
-                course.type ===
-                'self-learning'
-              "
-            >
-              <span></span>
-
-              {{
-                uiText
-                  .continuousLearning
-              }}
-            </span>
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >
+                    {{ uiText().viewCertificate }}
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      aria-hidden="true"
+                      >
+                      <path
+                        d="M7 17 17 7M8 7h9v9"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        />
+                    </svg>
+                  </a>
+                }
+                @if (
+                  course.type ===
+                  'self-learning'
+                  ) {
+                  <span
+                    class="learning-status"
+                    >
+                    <span></span>
+                    {{
+                    uiText()
+                    .continuousLearning
+                    }}
+                  </span>
+                }
+              </div>
+            }
           </div>
-        </div>
-      </article>
+        </article>
+      }
     </div>
   </div>
 </section>

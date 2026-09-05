@@ -1,29 +1,29 @@
 <section
   id="experience"
   class="experience-section reveal"
->
+  >
   <div class="section-heading">
     <div class="heading-index">
-      <span>04</span>
+      <span>05</span>
 
       <span class="heading-line"></span>
     </div>
 
     <div class="heading-content">
       <span class="section-kicker">
-        {{ uiText.kicker }}
+        {{ uiText().kicker }}
       </span>
 
       <h2 class="section-title">
-        {{ uiText.titleStart }}
+        {{ uiText().titleStart }}
 
         <span>
-          {{ uiText.titleAccent }}
+          {{ uiText().titleAccent }}
         </span>
       </h2>
 
       <p class="section-description">
-        {{ uiText.description }}
+        {{ uiText().description }}
       </p>
     </div>
   </div>
@@ -31,7 +31,7 @@
   <div class="experience-layout">
     <aside class="experience-summary">
       <span class="summary-label">
-        {{ uiText.experienceLabel }}
+        {{ uiText().experienceLabel }}
       </span>
 
       <div class="summary-code">
@@ -62,145 +62,127 @@
         <span class="status-dot"></span>
 
         <span>
-          {{ uiText.current }}
+          {{ uiText().current }}
         </span>
       </div>
     </aside>
 
     <div class="experience-timeline">
-      <article
-        class="experience-item"
-        *ngFor="
-          let experience of experiences;
-          let i = index;
-          trackBy: trackByExperienceId
-        "
-        [style.--experience-index]="i"
-      >
-        <div class="timeline-marker">
-          <span class="marker-dot"></span>
-
-          <span class="marker-line"></span>
-        </div>
-
-        <div class="experience-content">
-          <div class="experience-top">
-            <div>
-              <span class="experience-type">
-                {{ text(experience.type) }}
-              </span>
-
-              <h3>
-                {{ text(experience.role) }}
-              </h3>
-
-              <p class="experience-organization">
-                {{
-                  text(
-                    experience.organization
-                  )
-                }}
-              </p>
-            </div>
-
-            <div class="experience-meta">
-              <span class="experience-period">
-                {{ text(experience.period) }}
-              </span>
-
-              <span
-                class="current-badge"
-                *ngIf="experience.current"
-              >
-                <span></span>
-
-                {{ uiText.current }}
-              </span>
-            </div>
-          </div>
-
-          <p class="experience-description">
-            {{
-              text(
-                experience.description
-              )
-            }}
-          </p>
-
-          <div
-            class="confidential-note"
-            *ngIf="
-              experience.confidential
-            "
+      @for (experience of experiences; track trackByExperienceId(i, experience); let i = $index) {
+        <article
+          class="experience-item"
+          [style.--experience-index]="i"
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              aria-hidden="true"
-            >
-              <rect
-                x="5"
-                y="10"
-                width="14"
-                height="10"
-                rx="2"
-                stroke-width="1.7"
-              />
-
-              <path
-                d="M8 10V7a4 4 0 0 1 8 0v3"
-                stroke-width="1.7"
-                stroke-linecap="round"
-              />
-            </svg>
-
-            <span>
-              {{ uiText.confidential }}
-            </span>
+          <div class="timeline-marker">
+            <span class="marker-dot"></span>
+            <span class="marker-line"></span>
           </div>
-
-          <div class="responsibilities">
-            <span class="content-label">
-              {{ uiText.responsibilities }}
-            </span>
-
-            <ul>
-              <li
-                *ngFor="
-                  let responsibility of
-                    experience.responsibilities
-                "
-              >
-                <span class="check-icon">
-                  ✓
+          <div class="experience-content">
+            <div class="experience-top">
+              <div>
+                <span class="experience-type">
+                  {{ text(experience.type) }}
                 </span>
-
-                <span>
-                  {{ text(responsibility) }}
+                <h3>
+                  {{ text(experience.role) }}
+                </h3>
+                <p class="experience-organization">
+                  {{
+                  text(
+                  experience.organization
+                  )
+                  }}
+                </p>
+              </div>
+              <div class="experience-meta">
+                <span class="experience-period">
+                  {{ text(experience.period) }}
                 </span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="experience-technologies">
-            <span class="content-label">
-              {{ uiText.technologies }}
-            </span>
-
-            <div>
-              <span
-                *ngFor="
-                  let technology of
-                    experience.technologies
-                "
-              >
-                {{ technology }}
-              </span>
+                @if (experience.current) {
+                  <span
+                    class="current-badge"
+                    >
+                    <span></span>
+                    {{ uiText().current }}
+                  </span>
+                }
+              </div>
             </div>
-          </div>
+            <p class="experience-description">
+              {{
+              text(
+              experience.description
+              )
+              }}
+            </p>
+            @if (
+              experience.confidential
+              ) {
+              <div
+                class="confidential-note"
+                >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                  >
+                  <rect
+                    x="5"
+                    y="10"
+                    width="14"
+                    height="10"
+                    rx="2"
+                    stroke-width="1.7"
+                    />
+                    <path
+                      d="M8 10V7a4 4 0 0 1 8 0v3"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      />
+                    </svg>
+                    <span>
+                      {{ uiText().confidential }}
+                    </span>
+                  </div>
+                }
+                <div class="responsibilities">
+                  <span class="content-label">
+                    {{ uiText().responsibilities }}
+                  </span>
+                  <ul>
+                    @for (responsibility of experience.responsibilities; track $index) {
+                      <li
+                        >
+                        <span class="check-icon">
+                          ✓
+                        </span>
+                        <span>
+                          {{ text(responsibility) }}
+                        </span>
+                      </li>
+                    }
+                  </ul>
+                </div>
+                <div class="experience-technologies">
+                  <span class="content-label">
+                    {{ uiText().technologies }}
+                  </span>
+                  <div>
+                    @for (technology of experience.technologies; track $index) {
+                      <span>
+                        <app-tech-icon
+                          [name]="technology"
+                        />
+
+                        {{ technology }}
+                      </span>
+                    }
+                  </div>
+                </div>
+              </div>
+            </article>
+          }
         </div>
-      </article>
-    </div>
-  </div>
-</section>
+      </div>
+    </section>

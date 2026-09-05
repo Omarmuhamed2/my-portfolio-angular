@@ -1,14 +1,19 @@
 import {
-  Component
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  signal
 } from '@angular/core';
 
-import {
-  CommonModule
-} from '@angular/common';
+
 
 import {
   LanguageService
 } from '../../core/services/language.service';
+
+import {
+  TechIconComponent
+} from '../../core/components/tech-icon/tech-icon.component';
 
 interface SkillItem {
   name: string;
@@ -29,14 +34,15 @@ interface WorkflowStep {
 }
 
 @Component({
-  selector: 'app-skills',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './skills.component.html',
-  styleUrls: ['./skills.component.scss']
+    selector: 'app-skills',
+    imports: [TechIconComponent],
+    templateUrl: './skills.component.html',
+    styleUrls: ['./skills.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SkillsComponent {
-  selectedCategoryIndex = 0;
+  readonly selectedCategoryIndex =
+    signal(0);
 
   readonly workflowSteps:
     WorkflowStep[] = [
@@ -253,18 +259,19 @@ export class SkillsComponent {
       LanguageService
   ) {}
 
-  get selectedCategory():
-    SkillCategory {
-    return this.skillCategories[
-      this.selectedCategoryIndex
-    ];
-  }
+  readonly selectedCategory =
+    computed<SkillCategory>(() =>
+      this.skillCategories[
+        this.selectedCategoryIndex()
+      ]
+    );
 
   selectCategory(
     index: number
   ): void {
-    this.selectedCategoryIndex =
-      index;
+    this.selectedCategoryIndex.set(
+      index
+    );
   }
 
   trackBySkillName(

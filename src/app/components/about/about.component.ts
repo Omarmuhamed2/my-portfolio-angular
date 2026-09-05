@@ -1,14 +1,21 @@
 import {
+  ChangeDetectionStrategy,
   Component
 } from '@angular/core';
 
+
+
 import {
-  CommonModule
-} from '@angular/common';
+  CountUpDirective
+} from '../../core/directives/count-up.directive';
 
 import {
   LanguageService
 } from '../../core/services/language.service';
+
+import {
+  TechIconComponent
+} from '../../core/components/tech-icon/tech-icon.component';
 
 interface AboutCapability {
   number: string;
@@ -23,11 +30,11 @@ interface AboutStatistic {
 }
 
 @Component({
-  selector: 'app-about',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './about.component.html',
-  styleUrls: ['./about.component.scss']
+    selector: 'app-about',
+    imports: [CountUpDirective, TechIconComponent],
+    templateUrl: './about.component.html',
+    styleUrls: ['./about.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AboutComponent {
   readonly whatsappUrl =
@@ -44,6 +51,16 @@ export class AboutComponent {
     'SQL Server',
     'Git',
     'Postman'
+  ];
+
+  /*
+    The marquee needs the list twice: the track scrolls exactly
+    half its width, so the copy is already in place when it loops.
+    The duplicate is hidden from assistive tech in the template.
+  */
+  readonly marqueeTechnologies: string[] = [
+    ...this.technologies,
+    ...this.technologies
   ];
 
   readonly statistics:

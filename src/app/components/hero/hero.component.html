@@ -1,284 +1,24 @@
 <section
   id="hero"
-  class="hero-section reveal"
+  class="hero-section"
+  appParallax
 >
-  <!-- Background -->
+  <!-- ============================================================
+       Stage
 
-  <div
-    class="hero-background"
-    aria-hidden="true"
-  >
-    <span
-      class="hero-glow hero-glow-one"
-    ></span>
+       Full-bleed background layer. The portrait lives here rather
+       than in a card: masked into the page on every edge, tinted to
+       the palette, and parallaxed by pointer and by scroll.
+       ============================================================ -->
 
-    <span
-      class="hero-glow hero-glow-two"
-    ></span>
-
-    <span class="hero-grid"></span>
-
-    <span class="hero-noise"></span>
-  </div>
-
-  <!-- Content -->
-
-  <div class="hero-copy">
-    <div class="availability-badge">
-      <span
-        class="availability-dot"
-      ></span>
-
-      {{
-        languageService.t(
-          'hero.availability'
-        )
-      }}
-    </div>
-
-    <p class="hero-eyebrow">
-      <span>
-        {{
-          languageService.t(
-            'hero.eyebrow'
-          )
-        }}
-      </span>
-
-      <span
-        class="eyebrow-separator"
-        aria-hidden="true"
-      ></span>
-
-      <strong>
-        {{
-          languageService.t(
-            'hero.stack'
-          )
-        }}
-      </strong>
-    </p>
-
-    <h1 class="hero-title">
-      {{
-        languageService.t(
-          'hero.titleStart'
-        )
-      }}
-
-      <span class="gradient-text">
-        {{
-          languageService.t(
-            'hero.titleAccent'
-          )
-        }}
-      </span>
-    </h1>
-
-    <p class="hero-intro">
-      {{
-        languageService.t(
-          'hero.introStart'
-        )
-      }}
-
-      <strong>
-        Omar Mohamed.
-      </strong>
-
-      {{
-        languageService.t(
-          'hero.introEnd'
-        )
-      }}
-    </p>
-
-    <p class="hero-description">
-      {{
-        languageService.t(
-          'hero.description'
-        )
-      }}
-    </p>
-
-    <!-- Animated changing text -->
-
-    <div
-      class="focus-line"
-      aria-live="polite"
-    >
-      <span>
-        {{
-          languageService.t(
-            'hero.focusLabel'
-          )
-        }}
-      </span>
-
-      <strong>
-        {{ currentFocus }}
-      </strong>
-    </div>
-
-    <!-- Buttons -->
-
-    <div class="hero-actions">
-      <a
-        href="#projects"
-        class="hero-button primary-button"
-        (click)="
-          scrollToProjects($event)
-        "
-      >
-        <span>
-          {{
-            languageService.t(
-              'hero.explore'
-            )
-          }}
-        </span>
-
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          aria-hidden="true"
-        >
-          <path
-            d="M5 12h14M13 6l6 6-6 6"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-      </a>
-
-      <a
-        [href]="whatsappUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hero-button secondary-button"
-      >
-        <span
-          class="button-status-dot"
-        ></span>
-
-        <span>
-          {{
-            languageService.t(
-              'hero.start'
-            )
-          }}
-        </span>
-      </a>
-    </div>
-
-    <!-- Proof / stats -->
-
-    <div class="hero-proof">
-      <div class="proof-item">
-        <strong>
-          {{
-            languageService.t(
-              'hero.projectsValue'
-            )
-          }}
-        </strong>
-
-        <span>
-          {{
-            languageService.t(
-              'hero.projectsLabel'
-            )
-          }}
-        </span>
-      </div>
-
-      <div
-        class="proof-divider"
-        aria-hidden="true"
-      ></div>
-
-      <div class="proof-item">
-        <strong>
-          {{
-            languageService.t(
-              'hero.deliveryValue'
-            )
-          }}
-        </strong>
-
-        <span>
-          {{
-            languageService.t(
-              'hero.deliveryLabel'
-            )
-          }}
-        </span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Right visual -->
-
-  <div class="hero-visual">
-    <!-- Code card -->
-
-    <div
-      class="visual-code-card"
-      aria-hidden="true"
-    >
-      <div class="code-card-header">
-        <div class="code-dots">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-
-        <span>
-          {{
-            languageService.t(
-              'hero.codeTitle'
-            )
-          }}
-        </span>
-      </div>
-
-      <div class="code-lines">
-        <p>
-          <span>const</span>
-          product = &#123;
-        </p>
-
-        <p class="indent">
-          fast:
-          <strong>true</strong>,
-        </p>
-
-        <p class="indent">
-          secure:
-          <strong>true</strong>,
-        </p>
-
-        <p class="indent">
-          scalable:
-          <strong>true</strong>
-        </p>
-
-        <p>&#125;;</p>
-      </div>
-    </div>
-
-    <!-- Photo -->
-
-    <div class="portrait-card">
-      <div
-        class="portrait-ring"
-        aria-hidden="true"
-      ></div>
-
+  <div class="hero-stage">
+    <div class="stage-portrait">
       <img
-        src="assets/pc.jpeg"
+        src="assets/portrait.webp"
+        width="1200"
+        height="1600"
+        fetchpriority="high"
+        decoding="async"
         [alt]="
           languageService.t(
             'hero.photoAlt'
@@ -287,75 +27,323 @@
         class="portrait-image"
       />
 
-      <div class="portrait-status">
+      <span
+        class="portrait-tint"
+        aria-hidden="true"
+      ></span>
+
+      <span
+        class="portrait-scan"
+        aria-hidden="true"
+      ></span>
+    </div>
+
+    <span
+      class="stage-glow glow-one"
+      aria-hidden="true"
+    ></span>
+
+    <span
+      class="stage-glow glow-two"
+      aria-hidden="true"
+    ></span>
+
+    <span
+      class="stage-grid"
+      aria-hidden="true"
+    ></span>
+
+    <span
+      class="stage-scrim"
+      aria-hidden="true"
+    ></span>
+
+    <span
+      class="stage-vignette"
+      aria-hidden="true"
+    ></span>
+  </div>
+
+  <!-- ============================================================
+       Copy
+       ============================================================ -->
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p
+        class="hero-eyebrow"
+        style="--i: 0"
+      >
+        <span>
+          {{
+            languageService.t(
+              'hero.eyebrow'
+            )
+          }}
+        </span>
+
         <span
-          class="status-dot"
+          class="eyebrow-separator"
+          aria-hidden="true"
         ></span>
 
-        <div>
+        <strong>
+          {{
+            languageService.t(
+              'hero.stack'
+            )
+          }}
+        </strong>
+      </p>
+
+      <h1
+        class="hero-title"
+        [attr.aria-label]="titleLabel()"
+      >
+        @for (word of titleWords(); track $index) {
+          <span
+            class="word"
+            [style.--word-index]="$index"
+          ><span>{{ word }}</span></span>
+        }
+
+        <span class="gradient-text">
+          @for (word of accentWords(); track $index) {
+            <span
+              class="word"
+              [style.--word-index]="titleWords().length + $index"
+            ><span>{{ word }}</span></span>
+          }
+        </span>
+      </h1>
+
+      <p
+        class="hero-intro"
+        style="--i: 1"
+      >
+        {{
+          languageService.t(
+            'hero.introStart'
+          )
+        }}
+
+        <strong>
+          {{
+            languageService.t(
+              'hero.name'
+            )
+          }}.
+        </strong>
+
+        {{
+          languageService.t(
+            'hero.introEnd'
+          )
+        }}
+      </p>
+
+      <p
+        class="hero-description"
+        style="--i: 2"
+      >
+        {{
+          languageService.t(
+            'hero.description'
+          )
+        }}
+      </p>
+
+      <!-- Rotating focus word -->
+
+      <div
+        class="focus-line"
+        style="--i: 3"
+        aria-live="polite"
+      >
+        <span>
+          {{
+            languageService.t(
+              'hero.focusLabel'
+            )
+          }}
+        </span>
+
+        <!--
+          Tracked by the word itself so a new focus word is a new
+          DOM node. A plain interpolation would swap the text in
+          place and the entry animation would never replay.
+        -->
+        @for (word of focusFrame(); track word) {
+          <strong class="focus-word">
+            {{ word }}
+          </strong>
+        }
+      </div>
+
+      <!-- Buttons -->
+
+      <div
+        class="hero-actions"
+        style="--i: 4"
+      >
+        <a
+          appMagnetic
+          href="#projects"
+          class="hero-button primary-button"
+          (click)="
+            scrollToProjects($event)
+          "
+        >
           <span>
             {{
               languageService.t(
-                'hero.statusLabel'
+                'hero.explore'
               )
             }}
           </span>
 
-          <strong>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 12h14M13 6l6 6-6 6"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+
+        <a
+          appMagnetic
+          [href]="whatsappUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hero-button secondary-button"
+        >
+          <span
+            class="button-status-dot"
+          ></span>
+
+          <span>
             {{
               languageService.t(
-                'hero.statusValue'
+                'hero.start'
+              )
+            }}
+          </span>
+        </a>
+      </div>
+
+      <!-- Proof / stats -->
+
+      <div
+        class="hero-proof"
+        style="--i: 5"
+      >
+        <div class="proof-item">
+          <strong appCountUp>
+            {{
+              languageService.t(
+                'hero.projectsValue'
               )
             }}
           </strong>
+
+          <span>
+            {{
+              languageService.t(
+                'hero.projectsLabel'
+              )
+            }}
+          </span>
+        </div>
+
+        <div
+          class="proof-divider"
+          aria-hidden="true"
+        ></div>
+
+        <div class="proof-item">
+          <strong>
+            {{
+              languageService.t(
+                'hero.deliveryValue'
+              )
+            }}
+          </strong>
+
+          <span>
+            {{
+              languageService.t(
+                'hero.deliveryLabel'
+              )
+            }}
+          </span>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- Floating technologies -->
+  <!-- ============================================================
+       Ticker
 
-    <div
-      class="floating-chip chip-angular"
-      aria-hidden="true"
-    >
-      <span>NG</span>
-      <strong>Angular</strong>
-    </div>
+       Runs on the scroll timeline where the browser supports it, so
+       the strip drifts with the page instead of on a timer.
+       ============================================================ -->
 
-    <div
-      class="floating-chip chip-dotnet"
-      aria-hidden="true"
-    >
-      <span>.NET</span>
-      <strong>ASP.NET Core</strong>
-    </div>
+  <div
+    class="hero-ticker"
+    aria-hidden="true"
+  >
+    <span class="ticker-label">
+      {{
+        languageService.t(
+          'hero.tickerLabel'
+        )
+      }}
+    </span>
 
-    <div
-      class="visual-note visual-note-top"
-    >
-      <span>01</span>
+    <div class="ticker-viewport">
+      <div class="ticker-track">
+        @for (pass of tickerPasses; track pass) {
+          <ul class="ticker-group">
+            @for (item of stack; track item) {
+              <li>
+                <app-tech-icon
+                  [name]="item"
+                />
 
-      <strong>
-        {{
-          languageService.t(
-            'hero.visualRole'
-          )
-        }}
-      </strong>
-    </div>
-
-    <div
-      class="visual-note visual-note-bottom"
-    >
-      <span>02</span>
-
-      <strong>
-        {{
-          languageService.t(
-            'hero.visualQuality'
-          )
-        }}
-      </strong>
+                {{ item }}
+              </li>
+            }
+          </ul>
+        }
+      </div>
     </div>
   </div>
+
+  <a
+    class="hero-scroll"
+    href="#services"
+    (click)="scrollToServices($event)"
+  >
+    <span>
+      {{
+        languageService.t(
+          'hero.scroll'
+        )
+      }}
+    </span>
+
+    <span
+      class="scroll-rail"
+      aria-hidden="true"
+    >
+      <span class="scroll-bead"></span>
+    </span>
+  </a>
 </section>

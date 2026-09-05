@@ -1,10 +1,11 @@
 import {
-  Component
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject
 } from '@angular/core';
 
-import {
-  CommonModule
-} from '@angular/common';
+
 
 import {
   LanguageService,
@@ -34,11 +35,11 @@ interface ContactUiText {
 }
 
 @Component({
-  selector: 'app-contact',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './contact.component.html',
-  styleUrls: ['./contact.component.scss']
+    selector: 'app-contact',
+    imports: [],
+    templateUrl: './contact.component.html',
+    styleUrls: ['./contact.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ContactComponent {
   readonly phoneNumber =
@@ -61,21 +62,19 @@ export class ContactComponent {
     'Portfolio Websites'
   ];
 
-  constructor(
-    readonly languageService:
-      LanguageService
-  ) {}
+  readonly languageService =
+    inject(LanguageService);
 
-  get currentLanguage():
-    PortfolioLanguage {
-    return this.languageService
-      .currentLanguage();
-  }
+  readonly currentLanguage =
+    computed<PortfolioLanguage>(() =>
+      this.languageService
+        .currentLanguage()
+    );
 
-  get uiText():
-    ContactUiText {
+  readonly uiText =
+    computed<ContactUiText>(() => {
     if (
-      this.currentLanguage === 'ar'
+      this.currentLanguage() === 'ar'
     ) {
       return {
         kicker: 'تواصل معي',
@@ -193,5 +192,5 @@ export class ContactComponent {
       locationValue:
         'Egypt · Available remotely'
     };
-  }
+  });
 }

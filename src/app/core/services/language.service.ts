@@ -1,6 +1,4 @@
-import {
-  DOCUMENT,
-  isPlatformBrowser
+import {isPlatformBrowser
 } from '@angular/common';
 
 import {
@@ -8,7 +6,8 @@ import {
   Inject,
   Injectable,
   PLATFORM_ID,
-  signal
+  signal,
+  DOCUMENT
 } from '@angular/core';
 
 export type PortfolioLanguage = 'en' | 'ar';
@@ -29,6 +28,11 @@ const translations: Record<
   'nav.home': {
     en: 'Home',
     ar: 'الرئيسية'
+  },
+
+  'nav.services': {
+    en: 'Services',
+    ar: 'الخدمات'
   },
 
   'nav.about': {
@@ -89,10 +93,6 @@ const translations: Record<
      Hero
   ======================================== */
 
-  'hero.availability': {
-    en: 'Available for selected freelance projects',
-    ar: 'متاح حاليًا لمشاريع عمل حر مختارة'
-  },
 
   'hero.eyebrow': {
     en: 'Full-Stack Developer',
@@ -164,34 +164,29 @@ const translations: Record<
     ar: 'من التصميم إلى النشر'
   },
 
-  'hero.statusLabel': {
-    en: 'Current status',
-    ar: 'الحالة الحالية'
-  },
 
-  'hero.statusValue': {
-    en: 'Open to freelance',
-    ar: 'متاح للعمل الحر'
-  },
 
-  'hero.codeTitle': {
-    en: 'production-ready.ts',
-    ar: 'production-ready.ts'
-  },
 
-  'hero.visualRole': {
-    en: 'Full-Stack Solutions',
-    ar: 'حلول Full-Stack'
-  },
 
-  'hero.visualQuality': {
-    en: 'Scalable & secure',
-    ar: 'قابلة للتوسع وآمنة'
-  },
 
   'hero.photoAlt': {
     en: 'Omar Mohamed, Angular and ASP.NET Core Full-Stack Developer',
     ar: 'عمر محمد مطور Angular وASP.NET Core'
+  },
+
+  'hero.scroll': {
+    en: 'Scroll to explore',
+    ar: 'مرّر لاستكشاف المزيد'
+  },
+
+  'hero.tickerLabel': {
+    en: 'Working with',
+    ar: 'أعمل بـ'
+  },
+
+  'hero.name': {
+    en: 'Omar Mohamed',
+    ar: 'عمر محمد'
   },
 
   /* ========================================

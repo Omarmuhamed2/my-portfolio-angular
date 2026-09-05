@@ -1,7 +1,7 @@
 <section
   id="education"
   class="education-section reveal"
->
+  >
   <div class="section-heading">
     <div class="heading-index">
       <span>05</span>
@@ -11,19 +11,19 @@
 
     <div class="heading-content">
       <span class="section-kicker">
-        {{ uiText.kicker }}
+        {{ uiText().kicker }}
       </span>
 
       <h2 class="section-title">
-        {{ uiText.titleStart }}
+        {{ uiText().titleStart }}
 
         <span>
-          {{ uiText.titleAccent }}
+          {{ uiText().titleAccent }}
         </span>
       </h2>
 
       <p class="section-description">
-        {{ uiText.description }}
+        {{ uiText().description }}
       </p>
     </div>
   </div>
@@ -32,7 +32,7 @@
     <div
       class="education-decoration"
       aria-hidden="true"
-    >
+      >
       EDU
     </div>
 
@@ -43,31 +43,31 @@
           fill="none"
           stroke="currentColor"
           aria-hidden="true"
-        >
+          >
           <path
             d="m3 9 9-5 9 5-9 5-9-5Z"
             stroke-width="1.7"
             stroke-linejoin="round"
-          />
+            />
 
           <path
             d="M7 12v4.5c3.3 2 6.7 2 10 0V12"
             stroke-width="1.7"
             stroke-linecap="round"
             stroke-linejoin="round"
-          />
+            />
 
           <path
             d="M21 9v6"
             stroke-width="1.7"
             stroke-linecap="round"
-          />
+            />
         </svg>
       </div>
 
       <div class="education-heading">
         <span class="education-type">
-          {{ uiText.educationLabel }}
+          {{ uiText().educationLabel }}
         </span>
 
         <h3>
@@ -76,73 +76,73 @@
 
         <p class="education-university">
           {{
-            text(
-              education.university
-            )
+          text(
+          education.university
+          )
           }}
 
           <span>
             {{
-              text(
-                education.location
-              )
+            text(
+            education.location
+            )
             }}
           </span>
         </p>
       </div>
 
       <span class="education-honor">
-        {{ uiText.honor }}
+        {{ uiText().honor }}
       </span>
     </div>
 
     <p class="education-description">
       {{
-        text(
-          education.description
-        )
+      text(
+      education.description
+      )
       }}
     </p>
 
     <div class="education-details">
       <div class="detail-item">
         <span>
-          {{ uiText.periodLabel }}
+          {{ uiText().periodLabel }}
         </span>
 
         <strong>
           {{
-            text(
-              education.period
-            )
+          text(
+          education.period
+          )
           }}
         </strong>
       </div>
 
       <div class="detail-item">
         <span>
-          {{ uiText.specializationLabel }}
+          {{ uiText().specializationLabel }}
         </span>
 
         <strong>
           {{
-            text(
-              education.specialization
-            )
+          text(
+          education.specialization
+          )
           }}
         </strong>
       </div>
 
       <div class="detail-item">
         <span>
-          {{ uiText.gradeLabel }}
+          {{ uiText().gradeLabel }}
         </span>
 
         <strong>
           {{
-            text(
-              education.grade
-            )
+          text(
+          education.grade
+          )
           }}
         </strong>
       </div>
@@ -150,18 +150,16 @@
 
     <div class="education-foundations">
       <span class="foundations-label">
-        {{ uiText.foundationsLabel }}
+        {{ uiText().foundationsLabel }}
       </span>
 
       <div>
-        <span
-          *ngFor="
-            let foundation of
-              education.foundations
-          "
-        >
-          {{ foundation }}
-        </span>
+        @for (foundation of education.foundations; track $index) {
+          <span
+            >
+            {{ foundation }}
+          </span>
+        }
       </div>
     </div>
   </article>

@@ -11,3 +11,16 @@
 main {
   display: block;
 }
+
+/*
+  Placeholders reserve roughly a section of
+  height so the deferred chunks do not all
+  enter the viewport at once on first paint.
+*/
+.section-placeholder {
+  min-height: 70vh;
+}
+
+.footer-placeholder {
+  min-height: 320px;
+}

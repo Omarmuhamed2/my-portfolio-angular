@@ -1,9 +1,10 @@
 import {
   AfterViewInit,
+  ChangeDetectionStrategy,
   Component,
-  Inject,
   OnDestroy,
-  PLATFORM_ID
+  PLATFORM_ID,
+  inject
 } from '@angular/core';
 
 import {
@@ -30,11 +31,13 @@ import {
   ProjectsComponent
 } from './components/projects/projects.component';
 
-
+import {
+  ExperienceComponent
+} from './components/experience/experience.component';
 
 import {
-  EducationComponent
-} from './components/education/education.component';
+  ServicesComponent
+} from './components/services/services.component';
 
 import {
   CoursesComponent
@@ -55,63 +58,63 @@ import {
 import {
   LanguageService
 } from './core/services/language.service';
-import { ExperienceComponent } from './components/experience/experience.component';
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-
-  imports: [
-    NavbarComponent,
-    HeroComponent,
-    AboutComponent,
-    SkillsComponent,
-    ProjectsComponent,
-    ExperienceComponent,
-    EducationComponent,
-    CoursesComponent,
-    ContactComponent,
-    FooterComponent
-  ],
-
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+    selector: 'app-root',
+    imports: [
+        NavbarComponent,
+        HeroComponent,
+        AboutComponent,
+        SkillsComponent,
+        ProjectsComponent,
+        ExperienceComponent,
+        ServicesComponent,
+        CoursesComponent,
+        ContactComponent,
+        FooterComponent
+    ],
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppComponent
   implements AfterViewInit, OnDestroy {
 
+  private readonly isBrowser =
+    isPlatformBrowser(inject(PLATFORM_ID));
+
+  /*
+    Injected for their side effects: both apply
+    the stored theme / language to <html> as
+    soon as the app boots.
+  */
+  private readonly themeService =
+    inject(ThemeService);
+
+  private readonly languageService =
+    inject(LanguageService);
+
   private revealObserver?:
     IntersectionObserver;
 
-  private readonly isBrowser:
-    boolean;
+  /*
+    Sections below the hero are rendered by
+    @defer, so their .reveal elements do not
+    exist on first paint. This watches for them
+    and hands them to the observer as they land.
+  */
+  private contentObserver?:
+    MutationObserver;
 
-  constructor(
-    @Inject(PLATFORM_ID)
-    platformId: object,
-
-    private readonly themeService:
-      ThemeService,
-
-    private readonly languageService:
-      LanguageService
-  ) {
-    this.isBrowser =
-      isPlatformBrowser(platformId);
-
-    void this.themeService;
-    void this.languageService;
-  }
+  private rescanFrame = 0;
 
   ngAfterViewInit(): void {
     if (!this.isBrowser) {
       return;
     }
 
-    const elements =
-      document.querySelectorAll<HTMLElement>(
-        '.reveal'
-      );
+    void this.themeService;
+    void this.languageService;
 
     const reducedMotion =
       window.matchMedia(
@@ -122,9 +125,11 @@ export class AppComponent
       reducedMotion ||
       !('IntersectionObserver' in window)
     ) {
-      elements.forEach(element => {
-        element.classList.add('visible');
-      });
+      this.watchForNewSections(
+        () => this.revealEverything()
+      );
+
+      this.revealEverything();
 
       return;
     }
@@ -152,12 +157,83 @@ export class AppComponent
         }
       );
 
-    elements.forEach(element => {
-      this.revealObserver?.observe(element);
-    });
+    this.watchForNewSections(
+      () => this.observePending()
+    );
+
+    this.observePending();
+  }
+
+  private revealEverything(): void {
+    this.pendingReveals().forEach(
+      element => {
+        element.dataset['revealBound'] =
+          'true';
+
+        element.classList.add('visible');
+      }
+    );
+  }
+
+  private observePending(): void {
+    this.pendingReveals().forEach(
+      element => {
+        element.dataset['revealBound'] =
+          'true';
+
+        this.revealObserver?.observe(
+          element
+        );
+      }
+    );
+  }
+
+  private pendingReveals():
+    HTMLElement[] {
+    return Array.from(
+      document.querySelectorAll<HTMLElement>(
+        '.reveal:not([data-reveal-bound])'
+      )
+    );
+  }
+
+  private watchForNewSections(
+    onChange: () => void
+  ): void {
+    if (!('MutationObserver' in window)) {
+      return;
+    }
+
+    this.contentObserver =
+      new MutationObserver(() => {
+        if (this.rescanFrame) {
+          return;
+        }
+
+        this.rescanFrame =
+          requestAnimationFrame(() => {
+            this.rescanFrame = 0;
+            onChange();
+          });
+      });
+
+    this.contentObserver.observe(
+      document.body,
+      {
+        childList: true,
+        subtree: true
+      }
+    );
   }
 
   ngOnDestroy(): void {
     this.revealObserver?.disconnect();
+    this.contentObserver?.disconnect();
+
+    if (this.rescanFrame) {
+      cancelAnimationFrame(
+        this.rescanFrame
+      );
+    }
   }
 }

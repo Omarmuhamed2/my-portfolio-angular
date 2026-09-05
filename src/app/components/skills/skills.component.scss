@@ -100,7 +100,7 @@
   text-wrap: balance;
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .section-title {
   letter-spacing: -0.018em;
   line-height: 1.3;
@@ -257,7 +257,7 @@ html[dir='rtl']
     transform var(--transition-normal);
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .category-button::before {
   right: -17px;
   left: auto;
@@ -267,7 +267,7 @@ html[dir='rtl']
   padding-inline: 18px;
 
   background:
-    rgba(56, 189, 248, 0.045);
+    rgba(233, 185, 73, 0.045);
 }
 
 .category-button.active {
@@ -276,17 +276,17 @@ html[dir='rtl']
   background:
     linear-gradient(
       90deg,
-      rgba(56, 189, 248, 0.09),
+      rgba(233, 185, 73, 0.09),
       transparent
     );
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .category-button.active {
   background:
     linear-gradient(
       -90deg,
-      rgba(56, 189, 248, 0.09),
+      rgba(233, 185, 73, 0.09),
       transparent
     );
 }
@@ -364,17 +364,17 @@ html[dir='rtl']
 .category-button.active
 .category-short-name {
   border-color:
-    rgba(56, 189, 248, 0.38);
+    rgba(233, 185, 73, 0.38);
 
   background:
-    rgba(56, 189, 248, 0.09);
+    rgba(233, 185, 73, 0.09);
 
   color: var(--primary);
 
   transform: rotate(-4deg);
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .category-button.active
 .category-short-name {
   transform: rotate(4deg);
@@ -428,12 +428,12 @@ html[dir='rtl']
   border-radius: 50%;
 
   background:
-    rgba(56, 189, 248, 0.06);
+    rgba(233, 185, 73, 0.06);
 
   pointer-events: none;
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .skill-details::after {
   right: auto;
   left: -140px;
@@ -446,7 +446,7 @@ html[dir='rtl']
   right: 22px;
 
   color:
-    rgba(148, 163, 184, 0.035);
+    rgba(255, 255, 255, 0.035);
 
   font-size:
     clamp(
@@ -462,7 +462,7 @@ html[dir='rtl']
   pointer-events: none;
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .details-background {
   right: auto;
   left: 22px;
@@ -487,12 +487,12 @@ html[dir='rtl']
 
   border:
     1px solid
-    rgba(56, 189, 248, 0.28);
+    rgba(233, 185, 73, 0.28);
 
   border-radius: 17px;
 
   background:
-    rgba(56, 189, 248, 0.09);
+    rgba(233, 185, 73, 0.09);
 
   color: var(--primary);
 
@@ -591,6 +591,7 @@ html[dir='rtl']
 
   grid-template-columns:
     27px
+    18px
     minmax(0, 1fr)
     auto;
 
@@ -603,7 +604,7 @@ html[dir='rtl']
   border-radius: 12px;
 
   background:
-    rgba(15, 23, 42, 0.13);
+    rgba(14, 14, 16, 0.13);
 
   transition:
     transform var(--transition-fast),
@@ -611,7 +612,7 @@ html[dir='rtl']
     background var(--transition-fast);
 }
 
-html[data-theme='light']
+:host-context(html[data-theme='light'])
 .skill-item {
   background:
     rgba(255, 255, 255, 0.55);
@@ -619,10 +620,10 @@ html[data-theme='light']
 
 .skill-item:hover {
   border-color:
-    rgba(56, 189, 248, 0.4);
+    rgba(233, 185, 73, 0.4);
 
   background:
-    rgba(56, 189, 248, 0.07);
+    rgba(233, 185, 73, 0.07);
 
   transform:
     translateY(-2px);
@@ -630,10 +631,10 @@ html[data-theme='light']
 
 .skill-item.core-skill {
   border-color:
-    rgba(99, 102, 241, 0.28);
+    rgba(217, 142, 74, 0.28);
 
   background:
-    rgba(99, 102, 241, 0.07);
+    rgba(217, 142, 74, 0.07);
 }
 
 .skill-index {
@@ -677,7 +678,7 @@ html[data-theme='light']
 
   box-shadow:
     0 0 0 4px
-    rgba(99, 102, 241, 0.1);
+    rgba(217, 142, 74, 0.1);
 }
 
 /* ========================================
@@ -709,12 +710,12 @@ html[data-theme='light']
 
   border:
     1px solid
-    rgba(34, 197, 94, 0.22);
+    rgba(108, 196, 138, 0.22);
 
   border-radius: 12px;
 
   background:
-    rgba(34, 197, 94, 0.07);
+    rgba(108, 196, 138, 0.07);
 
   color: var(--success);
 }
@@ -799,7 +800,7 @@ html[data-theme='light']
     );
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .workflow-heading-line {
   background:
     linear-gradient(
@@ -835,7 +836,7 @@ html[dir='rtl']
     1px solid var(--border);
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .workflow-item {
   border-right: 0;
   border-left:
@@ -890,7 +891,7 @@ html[dir='rtl']
     translateY(-50%);
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .workflow-arrow {
   right: auto;
   left: -10px;
@@ -934,12 +935,12 @@ html[dir='rtl']
 
   border:
     1px solid
-    rgba(34, 197, 94, 0.22);
+    rgba(108, 196, 138, 0.22);
 
   border-radius: 13px;
 
   background:
-    rgba(34, 197, 94, 0.07);
+    rgba(108, 196, 138, 0.07);
 
   color: var(--success);
 }
@@ -978,7 +979,7 @@ html[dir='rtl']
   bottom: -18px;
 
   color:
-    rgba(148, 163, 184, 0.055);
+    rgba(255, 255, 255, 0.055);
 
   font-size: 5rem;
   font-weight: 850;
@@ -988,7 +989,7 @@ html[dir='rtl']
   pointer-events: none;
 }
 
-html[dir='rtl']
+:host-context(html[dir='rtl'])
 .skills-note-decoration {
   right: auto;
   left: 24px;
@@ -1095,7 +1096,7 @@ html[dir='rtl']
     transform: scaleX(0);
   }
 
-  html[dir='rtl']
+  :host-context(html[dir='rtl'])
   .category-button::before {
     right: 15px;
     left: 15px;
@@ -1143,7 +1144,7 @@ html[dir='rtl']
   }
 
   .workflow-item,
-  html[dir='rtl']
+  :host-context(html[dir='rtl'])
   .workflow-item {
     border: 0;
 
@@ -1175,14 +1176,20 @@ html[dir='rtl']
     height: 52px;
   }
 
+  /*
+    Three columns, not two: the mark keeps a fixed column here the
+    same way it does on desktop. Dropping it would push the skill
+    name into the 25px index column and clip every row.
+  */
   .skill-item {
     grid-template-columns:
       25px
+      18px
       minmax(0, 1fr);
   }
 
   .core-label {
-    grid-column: 2;
+    grid-column: 3;
 
     width: fit-content;
     margin-bottom: 9px;
@@ -1219,4 +1226,23 @@ html[dir='rtl']
   .category-short-name {
     transition: none;
   }
+}
+
+
+/*
+  The mark sits in a fixed column of its own rather than in the flow.
+  Not every skill has an official logo, and an icon that collapses
+  when it is missing would step every row below it out of alignment.
+*/
+.skill-mark {
+  width: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skill-mark app-tech-icon {
+  --tech-icon-size: 16px;
+  --tech-icon-opacity: 0.9;
 }
